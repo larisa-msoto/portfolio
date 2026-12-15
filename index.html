@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work samples · Larisa M. Soto</title>
+<meta name="description" content="I build AI systems and research software for the life sciences, and I lead the programs that train the people who use them.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+:root{
+  --color-deep-blue:#0B1F35; --color-pacific-blue:#25AEC6; --color-royal-orchid:#9525AA;
+  --color-alice-blue:#D9E2EC; --color-white:#FFFFFF;
+  --color-deep-blue-80:#3B4C5D; --color-deep-blue-60:#6C7986; --color-alice-blue-50:#ECF1F6;
+  --color-pacific-blue-dark:#1B8B9E;
+  --text-primary:var(--color-deep-blue); --text-muted:var(--color-deep-blue-80); --text-subtle:var(--color-deep-blue-60);
+  --text-link:var(--color-pacific-blue); --text-link-hover:var(--color-royal-orchid);
+  --surface-page:var(--color-white); --surface-card:var(--color-white); --surface-band:var(--color-alice-blue);
+  --border-default:var(--color-alice-blue); --focus-ring:var(--color-royal-orchid);
+  --font-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --text-hero:clamp(2rem,calc(4vw + 1rem),3.25rem); --text-h2:1.75rem; --text-h3:1.15rem;
+  --text-lead:1.1rem; --text-body-size:1rem; --text-sm:0.95rem; --text-xs:0.85rem; --text-eyebrow:0.8rem;
+  --leading-tight:1.15; --leading-body:1.6; --tracking-tight:-0.01em; --tracking-eyebrow:0.08em;
+  --space-1:0.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2.5rem; --space-5:4rem;
+  --container-width:72rem; --measure:42rem;
+  --radius:0.5rem; --radius-pill:999px; --transition-fast:0.15s ease; --lift:-1px;
+  --sidenav-width:16rem;
+}
+@media (prefers-reduced-motion:reduce){ :root{--transition-fast:0s;--lift:0} html{scroll-behavior:auto} }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:var(--text-body-size);line-height:var(--leading-body);color:var(--text-primary);background-color:var(--surface-page)}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;color:var(--text-primary);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-2)}
+p{margin:0 0 var(--space-2)}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--text-link);text-decoration:none;transition:color var(--transition-fast)}
+a:hover{color:var(--text-link-hover)}
+a:focus-visible,button:focus-visible,.track:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:var(--space-2);top:-3rem;z-index:100;padding:var(--space-1) var(--space-2);background:var(--color-deep-blue);color:var(--color-white);border-radius:var(--radius);transition:top var(--transition-fast)}
+.skip-link:focus{top:var(--space-2);color:var(--color-white)}
+
+
+.hero{display:flex;flex-direction:column;gap:clamp(1rem,3vh,var(--space-5));min-height:100vh;min-height:100svh;padding:clamp(1rem,3vh,var(--space-5)) var(--space-3)}
+.hero > nav{flex:1;display:flex}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(2rem,4vw,6rem)}
+.intro-photo{width:clamp(9rem,min(25vw,25vh),40rem)}
+.intro-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.social{display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-2)}
+.social a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--color-royal-orchid);color:var(--color-white);transition:background-color var(--transition-fast)}
+.social a:hover{background:var(--color-deep-blue)}
+.social .icon{width:1.35rem;height:1.35rem}
+.hero h1{font-size:clamp(1.75rem,min(4vw,5vh),6rem);margin-bottom:0.35em}
+.intro-text p{font-size:clamp(1rem,min(1.6vw,2.2vh),2.5rem);line-height:1.5;margin:0 0 0.6em;text-wrap:pretty}
+.intro-text p:last-child{margin-bottom:0}
+.squares{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(5.5rem,1fr);gap:var(--space-2)}
+.squares a{display:flex;align-items:center;gap:var(--space-3);height:100%;padding:var(--space-2);font-family:var(--font-display);font-weight:600;font-size:clamp(1rem,min(1.6vw,2.8vh),2rem);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--text-primary);background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius)}
+.squares svg{flex:0 0 38%;min-width:0;height:100%;max-height:min(22vh,14rem)}
+.squares span{flex:1;min-width:0}
+.squares a:hover{color:var(--text-link-hover)}
+
+.layout{display:grid;grid-template-columns:var(--sidenav-width) minmax(0,1fr)}
+.sidenav{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:var(--space-3) var(--space-2);border-right:1px solid var(--border-default);background:var(--color-white);font-size:var(--text-xs);line-height:1.4}
+.sidenav nav > ul > li{margin-bottom:var(--space-2)}
+.sidenav nav > ul > li > a{font-weight:600;font-size:var(--text-sm)}
+.sidenav ul ul{margin-top:var(--space-1)}
+.js .sidenav li:not(.open) > ul{display:none}
+.sidenav a{display:block;padding:0.25rem var(--space-1);color:var(--color-deep-blue);border-left:2px solid transparent}
+.sidenav ul ul a{padding-left:var(--space-2);color:var(--text-muted)}
+.sidenav a:hover{color:var(--color-pacific-blue)}
+.sidenav a.active{color:var(--color-pacific-blue-dark);border-left-color:var(--color-pacific-blue);font-weight:600}
+.sidenav a.active-parent{color:var(--color-pacific-blue-dark)}
+
+.band--alt{background:var(--surface-band)}
+.inner{max-width:calc(var(--container-width) - var(--sidenav-width));margin:0 auto;padding:var(--space-5) var(--space-3)}
+.eyebrow{font-weight:600;font-size:var(--text-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-pacific-blue-dark);margin:0 0 var(--space-2)}
+.lead{font-size:var(--text-lead);opacity:0.85;max-width:var(--measure);margin-bottom:var(--space-3)}
+h2{font-size:var(--text-h2)}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2)}
+.section-head h2{margin:0}
+.section-head .button{flex:none}
+.subsection{margin-top:var(--space-4);scroll-margin-top:var(--space-2)}
+.subsection > h3{font-size:1.35rem;margin-bottom:var(--space-3)}
+section[id],article[id]{scroll-margin-top:var(--space-2)}
+
+.button{position:relative;display:inline-flex;align-items:center;gap:var(--space-1);font-family:var(--font-body);font-weight:600;font-size:var(--text-xs);line-height:1.4;padding:var(--space-1) var(--space-2);border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background-color var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast),transform var(--transition-fast)}
+.button--primary{font-size:var(--text-sm);padding:var(--space-2) var(--space-3);background:var(--color-royal-orchid);color:var(--color-white)}
+.button--primary:hover{background:var(--color-deep-blue);color:var(--color-white);transform:translateY(var(--lift))}
+.button--secondary{background:var(--color-white);color:var(--color-deep-blue);border-color:var(--border-default)}
+.button--secondary:hover{color:var(--color-pacific-blue-dark);border-color:var(--color-pacific-blue)}
+.button--external{padding:var(--space-1) 0;border:0;background:none;color:var(--color-royal-orchid)}
+.button--external:hover{color:var(--color-deep-blue)}
+.button:disabled{opacity:0.45;cursor:not-allowed}
+.icon{width:1.25em;height:1.25em;flex:none}
+
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:var(--space-3)}
+.card{display:flex;flex-direction:column;padding:var(--space-3);background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius)}
+.card h4{font-size:var(--text-h3);margin:0 0 var(--space-1)}
+.meta{font-size:var(--text-xs);color:var(--text-subtle);margin:0 0 var(--space-1)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--space-3);margin:0 0 var(--space-1)}
+.private{font-size:var(--text-xs);color:var(--text-subtle);font-style:italic;margin:0 0 var(--space-2)}
+.card .body{opacity:0.85;font-size:var(--text-sm);flex:1 0 auto;margin:0}
+.card > .button{align-self:flex-start;margin-top:var(--space-2)}
+
+.track{position:relative;display:flex;gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.case-card{flex:0 0 calc((100% - var(--space-3)) / 2);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius);overflow:hidden}
+.case-media{background:var(--surface-band)}
+.case-media svg{display:block;width:100%;height:auto}
+.case-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:var(--space-3)}
+.case-body h3{font-size:var(--text-h3);margin:0 0 var(--space-1)}
+.case-body .primary-link{margin:0}
+.case-body > .button{margin-top:auto}
+.case-body .skills:last-of-type{margin-bottom:var(--space-3)}
+.carousel{position:relative}
+.arrow{position:absolute;top:50%;z-index:1;display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;margin-top:-1.25rem;padding:0;border:0;border-radius:var(--radius);background:var(--color-deep-blue);color:var(--color-white);cursor:pointer;transition:background-color var(--transition-fast)}
+.arrow:hover{background:var(--color-royal-orchid)}
+.arrow:disabled{visibility:hidden}
+.arrow--previous{left:-1.25rem}
+.arrow--next{right:-1.25rem}
+.carousel-status{margin:var(--space-2) 0 0;text-align:center;font-size:var(--text-xs);color:var(--text-muted)}
+
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(60rem,calc(100% - 2 * var(--space-2)));max-height:calc(100dvh - 2 * var(--space-3));padding:0;overflow-y:auto;color:var(--text-primary);background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius)}
+dialog::backdrop{background:var(--surface-band)}
+.window-bar{position:sticky;top:0;display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2);padding:var(--space-2) var(--space-3);background:var(--surface-card);border-bottom:1px solid var(--border-default)}
+.window-body{padding:var(--space-3)}
+.window-body h2{margin-bottom:var(--space-1);max-width:var(--measure)}
+.window-body h2:focus{outline:none}
+.formal-title{color:var(--text-muted);max-width:var(--measure)}
+.facts{display:grid;gap:var(--space-1);margin:0 0 var(--space-2);font-size:var(--text-sm)}
+.facts div{display:grid;grid-template-columns:6rem 1fr;gap:var(--space-2)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--text-muted)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin:var(--space-3) 0}
+.field h3{font-size:var(--text-h3);margin:0 0 var(--space-1)}
+.field p{font-size:var(--text-sm);opacity:0.85;margin:0}
+.label{font-weight:600;font-size:var(--text-xs);margin:0 0 var(--space-1)}
+.skills{margin-top:var(--space-2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.chips li{font-size:var(--text-xs);line-height:1.4;padding:0.25rem var(--space-1);border:1px solid var(--border-default);border-radius:var(--radius);color:var(--text-muted)}
+
+.plain{max-width:var(--measure);display:grid;gap:var(--space-3)}
+.plain p{margin:0}
+.tool-head{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-2)}
+.titled h4{font-size:var(--text-h3);margin:0 0 var(--space-1)}
+.tool-head h4{font-size:var(--text-h3);margin:0}
+.pubs{max-width:none;font-size:var(--text-sm)}
+.pubs p{overflow-wrap:anywhere}
+
+.site-footer{border-top:1px solid var(--border-default);background:var(--surface-band)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);padding:var(--space-3);font-size:var(--text-xs);color:var(--color-deep-blue)}
+
+@media (max-width:64rem){
+  .layout{display:block}
+  .sidenav{display:none}
+  .inner{max-width:var(--container-width)}
+}
+@media (max-width:48rem){
+  .intro{grid-template-columns:1fr;gap:var(--space-4)}
+  .intro-photo{margin:0 auto}
+  .fields{grid-template-columns:1fr;gap:var(--space-2)}
+  .grid{grid-template-columns:1fr}
+  .squares{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{min-height:0}
+  .squares{grid-auto-rows:auto}
+  .squares a{flex-direction:column;align-items:stretch;gap:var(--space-2);aspect-ratio:1}
+  .squares svg{flex:1;min-height:0;width:100%;max-height:none}
+  .squares span{flex:none;min-height:2.3em;display:flex;align-items:flex-end}
+  .squares li:first-child{grid-column:1 / -1}
+  .squares li:first-child a{aspect-ratio:2}
+  .case-card{flex-basis:100%}
+  .facts div{grid-template-columns:1fr;gap:0}
+}
+</style>
+<noscript><style>dialog{display:block;position:static;margin:var(--space-3) auto}.arrow,[data-case],[data-close]{display:none}</style></noscript>
+</head>
+<body id="top">
+<script>document.documentElement.className = "js";</script>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content">
+<section class="band--alt hero">
+  <div class="intro">
+    <div class="intro-photo">
+      <img src="larisa-soto.jpg" width="1000" height="1000" alt="Larisa M. Soto, smiling, with dark curly hair, glasses on top of the head and a blazer, in black and white">
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/larisa-msoto/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        <li><a href="https://github.com/larisa-msoto" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="intro-text">
+      <h1>Hi, I&#x27;m Larisa.</h1>
+      <p>The part of my work I enjoy the most is watching someone understand a thing they were afraid of. I felt it the first time I taught programming to biology students at McGill, and I have followed that feeling in every career choice since.</p><p>When I first used AI, I saw it as a threat to my identity. Today I feel like a kid in a toy store, and I want to help other people see that their worth goes beyond the code they write.</p><p>I trained as a genomics scientist, and I now work as an AI life sciences consultant and computational biologist in Toronto. I speak Spanish, English and French.</p>
+    </div>
+  </div>
+  <nav aria-label="Page sections"><ul class="squares"><li><a href="#featured"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="50" height="56" rx="5" fill="#D9E2EC"/><rect x="102" y="20" width="50" height="56" rx="5" fill="#D9E2EC"/><rect x="40" y="6" width="80" height="84" rx="5" fill="#0B1F35"/><rect x="54" y="32" width="10" height="14" rx="2" fill="#25AEC6"/><rect x="70" y="24" width="10" height="22" rx="2" fill="#25AEC6"/><rect x="86" y="16" width="10" height="30" rx="2" fill="#9525AA"/><rect x="52" y="58" width="56" height="6" rx="3.0" fill="#FFFFFF"/><rect x="52" y="72" width="36" height="6" rx="3.0" fill="#6C7986"/></svg><span>Featured case studies</span></a></li><li><a href="#ai-ml"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.0 20.0L62.0 10.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 20.0L62.0 35.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 20.0L62.0 61.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 20.0L62.0 86.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 48.0L62.0 10.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 48.0L62.0 35.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 48.0L62.0 61.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 48.0L62.0 86.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 76.0L62.0 10.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 76.0L62.0 35.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 76.0L62.0 61.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 76.0L62.0 86.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 10.0L104.0 20.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 10.0L104.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 10.0L104.0 76.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 35.0L104.0 20.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 35.0L104.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 35.0L104.0 76.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 61.0L104.0 20.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 61.0L104.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 61.0L104.0 76.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 86.0L104.0 20.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 86.0L104.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M62.0 86.0L104.0 76.0" stroke="#D9E2EC" stroke-width="2"/><path d="M104.0 20.0L142.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M104.0 48.0L142.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M104.0 76.0L142.0 48.0" stroke="#D9E2EC" stroke-width="2"/><path d="M20.0 48.0L62.0 35.0" stroke="#25AEC6" stroke-width="3"/><path d="M62.0 35.0L104.0 20.0" stroke="#25AEC6" stroke-width="3"/><path d="M104.0 20.0L142.0 48.0" stroke="#25AEC6" stroke-width="3"/><circle cx="20.0" cy="20.0" r="7" fill="#0B1F35"/><circle cx="20.0" cy="48.0" r="7" fill="#25AEC6"/><circle cx="20.0" cy="76.0" r="7" fill="#0B1F35"/><circle cx="62.0" cy="10.0" r="7" fill="#0B1F35"/><circle cx="62.0" cy="35.0" r="7" fill="#25AEC6"/><circle cx="62.0" cy="61.0" r="7" fill="#0B1F35"/><circle cx="62.0" cy="86.0" r="7" fill="#0B1F35"/><circle cx="104.0" cy="20.0" r="7" fill="#25AEC6"/><circle cx="104.0" cy="48.0" r="7" fill="#0B1F35"/><circle cx="104.0" cy="76.0" r="7" fill="#0B1F35"/><circle cx="142.0" cy="48.0" r="10" fill="#9525AA"/></svg><span>AI/ML applications</span></a></li><li><a href="#business"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 20H134A4 4 0 0 1 138 24V72A4 4 0 0 1 134 76H80V63.5A16 16 0 1 0 80 32.5Z" fill="#25AEC6"/><path d="M26 20H76V39.06A12 12 0 1 1 76 56.94V76H26A4 4 0 0 1 22 72V24A4 4 0 0 1 26 20Z" fill="#0B1F35"/><circle cx="49.0" cy="48.0" r="7" fill="#9525AA"/><circle cx="119.0" cy="48.0" r="7" fill="#FFFFFF"/></svg><span>Business development</span></a></li><li><a href="#compbio"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.0 65.8L17.0 30.2" stroke="#D9E2EC" stroke-width="3"/><path d="M26.0 77.6L26.0 18.4" stroke="#6C7986" stroke-width="3"/><path d="M35.0 79.4L35.0 16.6" stroke="#D9E2EC" stroke-width="3"/><path d="M44.0 70.6L44.0 25.4" stroke="#6C7986" stroke-width="3"/><path d="M62.0 35.8L62.0 60.2" stroke="#6C7986" stroke-width="3"/><path d="M71.0 21.4L71.0 74.6" stroke="#D9E2EC" stroke-width="3"/><path d="M80.0 16.0L80.0 80.0" stroke="#6C7986" stroke-width="3"/><path d="M89.0 21.4L89.0 74.6" stroke="#D9E2EC" stroke-width="3"/><path d="M98.0 35.8L98.0 60.2" stroke="#6C7986" stroke-width="3"/><path d="M116.0 70.6L116.0 25.4" stroke="#6C7986" stroke-width="3"/><path d="M125.0 79.4L125.0 16.6" stroke="#D9E2EC" stroke-width="3"/><path d="M134.0 77.6L134.0 18.4" stroke="#6C7986" stroke-width="3"/><path d="M143.0 65.8L143.0 30.2" stroke="#D9E2EC" stroke-width="3"/><path d="M8 48.0L11 54.2L14 60.2L17 65.8L20 70.6L23 74.6L26 77.6L29 79.4L32 80.0L35 79.4L38 77.6L41 74.6L44 70.6L47 65.8L50 60.2L53 54.2L56 48.0L59 41.8L62 35.8L65 30.2L68 25.4L71 21.4L74 18.4L77 16.6L80 16.0L83 16.6L86 18.4L89 21.4L92 25.4L95 30.2L98 35.8L101 41.8L104 48.0L107 54.2L110 60.2L113 65.8L116 70.6L119 74.6L122 77.6L125 79.4L128 80.0L131 79.4L134 77.6L137 74.6L140 70.6L143 65.8L146 60.2L149 54.2L152 48.0" stroke="#0B1F35" stroke-width="5"/><path d="M8 48.0L11 41.8L14 35.8L17 30.2L20 25.4L23 21.4L26 18.4L29 16.6L32 16.0L35 16.6L38 18.4L41 21.4L44 25.4L47 30.2L50 35.8L53 41.8L56 48.0L59 54.2L62 60.2L65 65.8L68 70.6L71 74.6L74 77.6L77 79.4L80 80.0L83 79.4L86 77.6L89 74.6L92 70.6L95 65.8L98 60.2L101 54.2L104 48.0L107 41.8L110 35.8L113 30.2L116 25.4L119 21.4L122 18.4L125 16.6L128 16.0L131 16.6L134 18.4L137 21.4L140 25.4L143 30.2L146 35.8L149 41.8L152 48.0" stroke="#25AEC6" stroke-width="5"/><circle cx="80.0" cy="16.0" r="8" fill="#9525AA"/></svg><span>Computational biology research</span></a></li><li><a href="#education"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="4" width="100" height="56" rx="5" fill="#0B1F35"/><rect x="42" y="15" width="26" height="5" rx="2.5" fill="#25AEC6"/><rect x="73" y="15" width="40" height="5" rx="2.5" fill="#6C7986"/><rect x="50" y="27" width="34" height="5" rx="2.5" fill="#9525AA"/><rect x="89" y="27" width="18" height="5" rx="2.5" fill="#6C7986"/><rect x="50" y="39" width="20" height="5" rx="2.5" fill="#25AEC6"/><rect x="75" y="39" width="30" height="5" rx="2.5" fill="#6C7986"/><circle cx="34.0" cy="73.0" r="6.4799999999999995" fill="#25AEC6"/><path d="M22.5 95.3a11.5 12.2 0 0 1 23.0 0Z" fill="#25AEC6"/><circle cx="65.0" cy="73.0" r="6.4799999999999995" fill="#6C7986"/><path d="M53.5 95.3a11.5 12.2 0 0 1 23.0 0Z" fill="#6C7986"/><circle cx="96.0" cy="73.0" r="6.4799999999999995" fill="#25AEC6"/><path d="M84.5 95.3a11.5 12.2 0 0 1 23.0 0Z" fill="#25AEC6"/><circle cx="127.0" cy="73.0" r="6.4799999999999995" fill="#6C7986"/><path d="M115.5 95.3a11.5 12.2 0 0 1 23.0 0Z" fill="#6C7986"/></svg><span>Life sciences education</span></a></li><li><a href="#policy"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="2" width="84" height="92" rx="5" fill="#D9E2EC"/><rect x="52" y="13" width="40" height="7" rx="3.5" fill="#0B1F35"/><rect x="52" y="32" width="13" height="13" rx="3" fill="#25AEC6"/><path d="M55 39l3 3l5 -6" stroke="#FFFFFF" stroke-width="2"/><rect x="73" y="36" width="36" height="5" rx="2.5" fill="#6C7986"/><rect x="52" y="52" width="13" height="13" rx="3" fill="#25AEC6"/><path d="M55 59l3 3l5 -6" stroke="#FFFFFF" stroke-width="2"/><rect x="73" y="56" width="36" height="5" rx="2.5" fill="#6C7986"/><rect x="52" y="72" width="13" height="13" rx="3" fill="#9525AA"/><path d="M55 79l3 3l5 -6" stroke="#FFFFFF" stroke-width="2"/><rect x="73" y="76" width="36" height="5" rx="2.5" fill="#6C7986"/></svg><span>Program and policy design</span></a></li><li><a href="#community"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="36.0" cy="52.0" r="9.9" fill="#25AEC6"/><path d="M18.4 86.1a17.6 18.7 0 0 1 35.2 0Z" fill="#25AEC6"/><circle cx="124.0" cy="52.0" r="9.9" fill="#6C7986"/><path d="M106.4 86.1a17.6 18.7 0 0 1 35.2 0Z" fill="#6C7986"/><circle cx="80.0" cy="50.0" r="12.15" fill="#0B1F35"/><path d="M58.4 91.8a21.6 23.0 0 0 1 43.2 0Z" fill="#0B1F35"/><rect x="92" y="4" width="46" height="24" rx="8" fill="#9525AA"/><path d="M100 24L96 36L112 26Z" fill="#9525AA"/><circle cx="105.0" cy="16.0" r="2.5" fill="#FFFFFF"/><circle cx="115.0" cy="16.0" r="2.5" fill="#FFFFFF"/><circle cx="125.0" cy="16.0" r="2.5" fill="#FFFFFF"/></svg><span>Community and volunteering</span></a></li><li><a href="#credentials"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 44V68Q80 88 112 68V44L80 58Z" fill="#25AEC6"/><path d="M80 8L146 36L80 64L14 36Z" fill="#0B1F35"/><path d="M80 36L132 44V70" stroke="#9525AA" stroke-width="3" fill="none"/><circle cx="132.0" cy="75.0" r="6" fill="#9525AA"/></svg><span>Education and credentials</span></a></li><li><a href="#funding"><svg viewBox="0 0 160 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 2H72L88 40H68Z" fill="#25AEC6"/><path d="M110 2H88L72 40H92Z" fill="#0B1F35"/><circle cx="80.0" cy="64.0" r="30" fill="#9525AA"/><circle cx="80.0" cy="64.0" r="22" fill="#FFFFFF"/><path d="M80.0 50.0L83.5 59.1L93.3 59.7L85.7 65.9L88.2 75.3L80.0 70.0L71.8 75.3L74.3 65.9L66.7 59.7L76.5 59.1Z" fill="#9525AA"/></svg><span>Funding and awards</span></a></li></ul></nav>
+</section>
+<div class="layout">
+<aside class="sidenav">
+  <nav aria-label="Table of contents"><ul><li><a href="#featured">Featured case studies</a></li><li><a href="#ai-ml">AI/ML applications</a><ul><li><a href="#agentic">Agentic systems</a></li><li><a href="#ml">Machine learning methods</a></li></ul></li><li><a href="#business">Business development</a><ul><li><a href="#partnerships">Partnerships</a></li><li><a href="#startup">BioinfoPro startup work</a></li><li><a href="#entrepreneurship">Entrepreneurship programs</a></li></ul></li><li><a href="#compbio">Computational biology research</a><ul><li><a href="#genomics">Genomics and transcriptomics</a></li><li><a href="#infrastructure">Research data and computing infrastructure</a></li><li><a href="#tools">Research software</a></li><li><a href="#data-releases">Data releases</a></li><li><a href="#publications">Peer-reviewed publications</a></li><li><a href="#preprints">Pre-prints</a></li><li><a href="#reports">Thesis and reports</a></li></ul></li><li><a href="#education">Life sciences education</a><ul><li><a href="#standards">Life sciences education standards</a></li><li><a href="#cbh">Canadian Bioinformatics Hub (CBH)</a></li><li><a href="#micm">McGill Initiative in Computational Medicine (MiCM)</a></li><li><a href="#teaching">Teaching and workshop development</a></li></ul></li><li><a href="#policy">Program and policy design</a><ul><li><a href="#community-programs">Community programs</a></li><li><a href="#national-policies">National policies</a></li></ul></li><li><a href="#community">Community and volunteering</a><ul><li><a href="#community-work">Community</a></li><li><a href="#events">Scientific event planning</a></li></ul></li><li><a href="#credentials">Education and credentials</a><ul><li><a href="#degrees">Education</a></li><li><a href="#certificates">Certifications and training</a></li></ul></li><li><a href="#funding">Funding and awards</a></li></ul></nav>
+</aside>
+<div class="content">
+  <section id="featured" class="band">
+    <div class="inner">
+      <div class="section-head"><h2>Featured case studies</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+      <p class="lead">Seven projects I would show first. Each card opens to the problem, what I built and what came of it.</p>
+      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Featured case studies">
+        <ul class="track" tabindex="0" aria-label="Case studies, scroll sideways for more"><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="A ring of job families next to a map of job postings" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M89.0 46.0A34 34 0 0 1 121.9 82.5" stroke="#0B1F35" stroke-width="18" stroke-linecap="butt"/><path d="M89.7 24.0A56 56 0 0 1 109.2 28.2" stroke="#0B1F35" stroke-width="14" stroke-linecap="butt"/><path d="M112.3 29.5A56 56 0 0 1 128.5 41.3" stroke="#0B1F35" stroke-width="14" stroke-linecap="butt"/><path d="M130.7 43.8A56 56 0 0 1 140.7 61.1" stroke="#0B1F35" stroke-width="14" stroke-linecap="butt"/><path d="M141.8 64.3A56 56 0 0 1 143.8 84.2" stroke="#0B1F35" stroke-width="14" stroke-linecap="butt"/><path d="M121.7 84.6A34 34 0 0 1 96.1 113.0" stroke="#25AEC6" stroke-width="18" stroke-linecap="butt"/><path d="M143.5 87.5A56 56 0 0 1 137.3 106.5" stroke="#25AEC6" stroke-width="14" stroke-linecap="butt"/><path d="M135.6 109.4A56 56 0 0 1 122.3 124.3" stroke="#25AEC6" stroke-width="14" stroke-linecap="butt"/><path d="M119.5 126.3A56 56 0 0 1 101.3 134.4" stroke="#25AEC6" stroke-width="14" stroke-linecap="butt"/><path d="M94.1 113.5A34 34 0 0 1 59.1 97.9" stroke="#9525AA" stroke-width="18" stroke-linecap="butt"/><path d="M98.0 135.1A56 56 0 0 1 78.0 135.1" stroke="#9525AA" stroke-width="14" stroke-linecap="butt"/><path d="M74.7 134.4A56 56 0 0 1 56.5 126.3" stroke="#9525AA" stroke-width="14" stroke-linecap="butt"/><path d="M53.7 124.3A56 56 0 0 1 40.4 109.4" stroke="#9525AA" stroke-width="14" stroke-linecap="butt"/><path d="M58.1 96.1A34 34 0 0 1 62.1 58.0" stroke="#6C7986" stroke-width="18" stroke-linecap="butt"/><path d="M38.7 106.5A56 56 0 0 1 32.5 87.5" stroke="#6C7986" stroke-width="14" stroke-linecap="butt"/><path d="M32.2 84.2A56 56 0 0 1 34.2 64.3" stroke="#6C7986" stroke-width="14" stroke-linecap="butt"/><path d="M35.3 61.1A56 56 0 0 1 45.3 43.8" stroke="#6C7986" stroke-width="14" stroke-linecap="butt"/><path d="M63.4 56.5A34 34 0 0 1 87.0 46.0" stroke="#FFFFFF" stroke-width="18" stroke-linecap="butt"/><path d="M47.5 41.3A56 56 0 0 1 63.7 29.5" stroke="#FFFFFF" stroke-width="14" stroke-linecap="butt"/><path d="M66.8 28.2A56 56 0 0 1 86.3 24.0" stroke="#FFFFFF" stroke-width="14" stroke-linecap="butt"/><circle cx="196.4" cy="52.6" r="3" fill="#0B1F35"/><circle cx="190.9" cy="51.5" r="3" fill="#0B1F35"/><circle cx="206.2" cy="52.1" r="3" fill="#0B1F35"/><circle cx="213.2" cy="39.1" r="3" fill="#0B1F35"/><circle cx="196.7" cy="40.9" r="3" fill="#0B1F35"/><circle cx="187.4" cy="46.2" r="3" fill="#0B1F35"/><circle cx="198.4" cy="52.2" r="3" fill="#0B1F35"/><circle cx="201.6" cy="70.3" r="3" fill="#0B1F35"/><circle cx="205.5" cy="32.1" r="3" fill="#0B1F35"/><circle cx="198.2" cy="41.8" r="3" fill="#0B1F35"/><circle cx="190.3" cy="61.1" r="3" fill="#0B1F35"/><circle cx="193.5" cy="28.5" r="3" fill="#0B1F35"/><circle cx="199.4" cy="45.1" r="3" fill="#0B1F35"/><circle cx="183.1" cy="38.8" r="3" fill="#0B1F35"/><circle cx="189.1" cy="47.8" r="3" fill="#0B1F35"/><circle cx="191.3" cy="48.7" r="3" fill="#0B1F35"/><circle cx="216.2" cy="40.0" r="3" fill="#0B1F35"/><circle cx="187.1" cy="45.5" r="3" fill="#0B1F35"/><circle cx="208.1" cy="40.9" r="3" fill="#0B1F35"/><circle cx="211.8" cy="34.9" r="3" fill="#0B1F35"/><circle cx="250.6" cy="43.5" r="3" fill="#25AEC6"/><circle cx="252.5" cy="37.8" r="3" fill="#25AEC6"/><circle cx="267.0" cy="51.2" r="3" fill="#25AEC6"/><circle cx="263.3" cy="41.3" r="3" fill="#25AEC6"/><circle cx="276.8" cy="48.0" r="3" fill="#25AEC6"/><circle cx="259.4" cy="56.1" r="3" fill="#25AEC6"/><circle cx="252.1" cy="45.6" r="3" fill="#25AEC6"/><circle cx="269.3" cy="43.9" r="3" fill="#25AEC6"/><circle cx="255.7" cy="47.5" r="3" fill="#25AEC6"/><circle cx="256.1" cy="38.0" r="3" fill="#25AEC6"/><circle cx="250.7" cy="57.0" r="3" fill="#25AEC6"/><circle cx="256.0" cy="55.5" r="3" fill="#25AEC6"/><circle cx="266.2" cy="41.4" r="3" fill="#25AEC6"/><circle cx="269.3" cy="46.7" r="3" fill="#25AEC6"/><circle cx="263.4" cy="30.2" r="3" fill="#25AEC6"/><circle cx="226.8" cy="100.9" r="3" fill="#9525AA"/><circle cx="231.4" cy="102.0" r="3" fill="#9525AA"/><circle cx="242.4" cy="96.1" r="3" fill="#9525AA"/><circle cx="247.7" cy="76.9" r="3" fill="#9525AA"/><circle cx="223.4" cy="66.8" r="3" fill="#9525AA"/><circle cx="235.0" cy="92.9" r="3" fill="#9525AA"/><circle cx="244.6" cy="88.3" r="3" fill="#9525AA"/><circle cx="203.7" cy="104.8" r="3" fill="#9525AA"/><circle cx="211.2" cy="79.3" r="3" fill="#9525AA"/><circle cx="224.1" cy="98.3" r="3" fill="#9525AA"/><circle cx="220.4" cy="93.9" r="3" fill="#9525AA"/><circle cx="205.3" cy="109.3" r="3" fill="#9525AA"/><circle cx="225.3" cy="93.2" r="3" fill="#9525AA"/><circle cx="232.4" cy="93.7" r="3" fill="#9525AA"/><circle cx="228.2" cy="82.7" r="3" fill="#9525AA"/><circle cx="280.8" cy="108.4" r="3" fill="#6C7986"/><circle cx="293.5" cy="102.8" r="3" fill="#6C7986"/><circle cx="283.0" cy="107.4" r="3" fill="#6C7986"/><circle cx="288.3" cy="106.1" r="3" fill="#6C7986"/><circle cx="279.2" cy="98.9" r="3" fill="#6C7986"/><circle cx="294.4" cy="107.0" r="3" fill="#6C7986"/><circle cx="282.2" cy="138.8" r="3" fill="#6C7986"/><circle cx="291.7" cy="112.5" r="3" fill="#6C7986"/><circle cx="283.7" cy="93.9" r="3" fill="#6C7986"/><circle cx="294.5" cy="103.1" r="3" fill="#6C7986"/><circle cx="282.6" cy="114.3" r="3" fill="#6C7986"/><circle cx="293.2" cy="106.4" r="3" fill="#6C7986"/><circle cx="282.2" cy="125.0" r="3" fill="#6C7986"/><circle cx="288.3" cy="93.7" r="3" fill="#6C7986"/><circle cx="198.3" cy="125.5" r="3" fill="#FFFFFF"/><circle cx="190.4" cy="130.8" r="3" fill="#FFFFFF"/><circle cx="192.6" cy="144.1" r="3" fill="#FFFFFF"/><circle cx="192.2" cy="126.5" r="3" fill="#FFFFFF"/><circle cx="202.8" cy="118.4" r="3" fill="#FFFFFF"/><circle cx="201.2" cy="123.4" r="3" fill="#FFFFFF"/><circle cx="203.0" cy="115.5" r="3" fill="#FFFFFF"/><circle cx="194.6" cy="108.0" r="3" fill="#FFFFFF"/><circle cx="185.1" cy="124.2" r="3" fill="#FFFFFF"/><circle cx="195.4" cy="143.7" r="3" fill="#FFFFFF"/></svg></div>
+  <div class="case-body">
+    <h3>The Atlas of Bioinformatics Professions maps 1,055 job postings from 273 employers in 31 countries</h3>
+    <p class="meta">Sole author · 2026</p>
+    <p class="primary-link"><a class="button button--external" href="https://bioinfopro.org/atlas-of-professions/">Atlas of Bioinformatics Professions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>Claude Code</li><li>Python</li><li>data visualization</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>public communication of data</li><li>designing for multiple audiences</li><li>human approval before publishing</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-56">Learn more<span class="visually-hidden">: The Atlas of Bioinformatics Professions maps 1,055 job postings from 273 employers in 31 countries</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="Lines of a CV connected to three job profiles on a map" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="92" height="124" rx="6" fill="#FFFFFF"/><rect x="40" y="32" width="40" height="8" rx="4.0" fill="#0B1F35"/><rect x="40" y="54" width="64" height="6" rx="3.0" fill="#25AEC6"/><rect x="40" y="68" width="52" height="6" rx="3.0" fill="#D9E2EC"/><rect x="40" y="82" width="66" height="6" rx="3.0" fill="#25AEC6"/><rect x="40" y="96" width="46" height="6" rx="3.0" fill="#D9E2EC"/><rect x="40" y="110" width="62" height="6" rx="3.0" fill="#25AEC6"/><rect x="40" y="124" width="38" height="6" rx="3.0" fill="#D9E2EC"/><circle cx="201.9" cy="139.2" r="3" fill="#6C7986"/><circle cx="188.7" cy="106.2" r="3" fill="#6C7986"/><circle cx="183.2" cy="47.7" r="3" fill="#6C7986"/><circle cx="303.9" cy="42.8" r="3" fill="#6C7986"/><circle cx="231.8" cy="79.4" r="3" fill="#6C7986"/><circle cx="183.8" cy="46.0" r="3" fill="#6C7986"/><circle cx="174.6" cy="50.1" r="3" fill="#6C7986"/><circle cx="206.1" cy="142.9" r="3" fill="#6C7986"/><circle cx="180.3" cy="95.4" r="3" fill="#6C7986"/><circle cx="221.8" cy="100.6" r="3" fill="#6C7986"/><circle cx="216.7" cy="104.5" r="3" fill="#6C7986"/><circle cx="237.7" cy="99.2" r="3" fill="#6C7986"/><circle cx="291.0" cy="90.4" r="3" fill="#6C7986"/><circle cx="190.8" cy="24.2" r="3" fill="#6C7986"/><circle cx="296.9" cy="78.5" r="3" fill="#6C7986"/><circle cx="197.6" cy="137.1" r="3" fill="#6C7986"/><circle cx="248.4" cy="109.3" r="3" fill="#6C7986"/><circle cx="288.3" cy="52.6" r="3" fill="#6C7986"/><circle cx="189.8" cy="113.8" r="3" fill="#6C7986"/><circle cx="184.9" cy="104.3" r="3" fill="#6C7986"/><circle cx="264.7" cy="137.6" r="3" fill="#6C7986"/><circle cx="241.8" cy="81.3" r="3" fill="#6C7986"/><circle cx="181.4" cy="131.6" r="3" fill="#6C7986"/><circle cx="239.0" cy="105.8" r="3" fill="#6C7986"/><circle cx="173.6" cy="59.9" r="3" fill="#6C7986"/><circle cx="207.2" cy="70.2" r="3" fill="#6C7986"/><circle cx="289.7" cy="38.4" r="3" fill="#6C7986"/><circle cx="259.5" cy="140.8" r="3" fill="#6C7986"/><circle cx="198.6" cy="114.1" r="3" fill="#6C7986"/><circle cx="211.6" cy="17.7" r="3" fill="#6C7986"/><circle cx="272.9" cy="59.8" r="3" fill="#6C7986"/><circle cx="194.5" cy="71.8" r="3" fill="#6C7986"/><circle cx="202.6" cy="68.5" r="3" fill="#6C7986"/><circle cx="230.9" cy="69.5" r="3" fill="#6C7986"/><circle cx="249.7" cy="53.0" r="3" fill="#6C7986"/><circle cx="184.6" cy="26.9" r="3" fill="#6C7986"/><path d="M110 57C150 57 150 38 200 38" stroke="#25AEC6" stroke-width="2"/><circle cx="210.0" cy="38.0" r="10" fill="#9525AA"/><path d="M110 85C150 85 150 78 258 78" stroke="#25AEC6" stroke-width="2"/><circle cx="268.0" cy="78.0" r="10" fill="#9525AA"/><path d="M110 113C150 113 150 122 204 122" stroke="#25AEC6" stroke-width="2"/><circle cx="214.0" cy="122.0" r="10" fill="#9525AA"/></svg></div>
+  <div class="case-body">
+    <h3>CV mapper matched 127 CVs to bioinformatics job profiles and sent each person a report on their skill gaps</h3>
+    <p class="meta">Sole author · 2026</p>
+    <p class="primary-link"><a class="button button--external" href="https://drive.google.com/file/d/19sBEsPfC8gvJLHta3k4hKVIOahoXwyhn/view">Example report (PDF)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>Nextflow</li><li>nf-core</li><li>Claude API</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>privacy-conscious design</li><li>user testing</li><li>spec-driven development</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-9">Learn more<span class="visually-hidden">: CV mapper matched 127 CVs to bioinformatics job profiles and sent each person a report on their skill gaps</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="Lines of code with one wrong line under a magnifying glass" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="16" width="248" height="128" rx="6" fill="#0B1F35"/><rect x="54" y="32" width="46" height="6" rx="3.0" fill="#25AEC6"/><rect x="108" y="32" width="70" height="6" rx="3.0" fill="#6C7986"/><rect x="68" y="50" width="30" height="6" rx="3.0" fill="#25AEC6"/><rect x="106" y="50" width="88" height="6" rx="3.0" fill="#6C7986"/><rect x="202" y="50" width="24" height="6" rx="3.0" fill="#6C7986"/><rect x="68" y="68" width="62" height="6" rx="3.0" fill="#25AEC6"/><rect x="138" y="68" width="40" height="6" rx="3.0" fill="#6C7986"/><rect x="82" y="86" width="36" height="6" rx="3.0" fill="#25AEC6"/><rect x="126" y="86" width="52" height="6" rx="3.0" fill="#9525AA"/><rect x="186" y="86" width="30" height="6" rx="3.0" fill="#6C7986"/><rect x="82" y="104" width="74" height="6" rx="3.0" fill="#25AEC6"/><rect x="164" y="104" width="28" height="6" rx="3.0" fill="#6C7986"/><rect x="54" y="122" width="24" height="6" rx="3.0" fill="#25AEC6"/><rect x="86" y="122" width="60" height="6" rx="3.0" fill="#6C7986"/><circle cx="152" cy="89" r="36" stroke="#FFFFFF" stroke-width="5"/><path d="M179.0 116.0L204.0 138.0" stroke="#FFFFFF" stroke-width="8"/></svg></div>
+  <div class="case-body">
+    <h3>My essay on silent coding errors in bioinformatics reached 75,000 views in its first week</h3>
+    <p class="meta">Sole author · 2026</p>
+    <p class="primary-link"><a class="button button--external" href="https://bioinfopro.substack.com/p/the-bug-nobody-has-caught">Essay on Substack<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>survey design</li><li>qualitative interviewing</li><li>thematic analysis</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>stakeholder interviewing</li><li>science communication</li><li>writing for a professional community</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-57">Learn more<span class="visually-hidden">: My essay on silent coding errors in bioinformatics reached 75,000 views in its first week</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="A network of pathways joined by weighted edges" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M52.0 46.0L98.0 108.0" stroke="#25AEC6" stroke-width="5"/><path d="M52.0 46.0L132.0 40.0" stroke="#6C7986" stroke-width="2"/><path d="M98.0 108.0L166.0 86.0" stroke="#25AEC6" stroke-width="7"/><path d="M132.0 40.0L166.0 86.0" stroke="#6C7986" stroke-width="3"/><path d="M166.0 86.0L212.0 36.0" stroke="#25AEC6" stroke-width="4"/><path d="M166.0 86.0L226.0 122.0" stroke="#6C7986" stroke-width="2"/><path d="M166.0 86.0L268.0 76.0" stroke="#25AEC6" stroke-width="6"/><path d="M212.0 36.0L268.0 76.0" stroke="#6C7986" stroke-width="3"/><path d="M226.0 122.0L268.0 76.0" stroke="#25AEC6" stroke-width="4"/><path d="M98.0 108.0L40.0 122.0" stroke="#6C7986" stroke-width="2"/><path d="M268.0 76.0L292.0 128.0" stroke="#6C7986" stroke-width="2"/><path d="M212.0 36.0L286.0 28.0" stroke="#6C7986" stroke-width="2"/><path d="M98.0 108.0L226.0 122.0" stroke="#6C7986" stroke-width="1"/><path d="M52.0 46.0L40.0 122.0" stroke="#6C7986" stroke-width="1"/><circle cx="52.0" cy="46.0" r="13" fill="#0B1F35"/><circle cx="98.0" cy="108.0" r="17" fill="#0B1F35"/><circle cx="132.0" cy="40.0" r="10" fill="#0B1F35"/><circle cx="166.0" cy="86.0" r="20" fill="#9525AA"/><circle cx="212.0" cy="36.0" r="13" fill="#0B1F35"/><circle cx="226.0" cy="122.0" r="12" fill="#0B1F35"/><circle cx="268.0" cy="76.0" r="16" fill="#0B1F35"/><circle cx="40.0" cy="122.0" r="8" fill="#0B1F35"/><circle cx="292.0" cy="128.0" r="8" fill="#0B1F35"/><circle cx="286.0" cy="28.0" r="7" fill="#0B1F35"/></svg></div>
+  <div class="case-body">
+    <h3>I refactored PxN into a public pipeline with 0 differences from the original across 3,389,034 pair estimates</h3>
+    <p class="meta">Sole author of refactored code · 2024</p>
+    <p class="primary-link"><a class="button button--external" href="https://hidelab.github.io/pxn/">Documentation site<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>R</li><li>bulk RNA-seq</li><li>benchmarking</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>working with inherited code</li><li>validating changes against a baseline</li><li>user-facing documentation</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-32">Learn more<span class="visually-hidden">: I refactored PxN into a public pipeline with 0 differences from the original across 3,389,034 pair estimates</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="Proteins bound to a transcript, above a grid of splicing events across cancer types" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22.0 46.0L298.0 46.0" stroke="#6C7986" stroke-width="3"/><rect x="36" y="36" width="56" height="20" rx="3" fill="#0B1F35"/><rect x="132" y="36" width="56" height="20" rx="3" fill="#25AEC6"/><rect x="228" y="36" width="56" height="20" rx="3" fill="#0B1F35"/><path d="M97 42a15 17 0 1 1 30 0q-5 7 -10 1q-5 -6 -10 0q-5 6 -10 -1Z" fill="#9525AA"/><path d="M193 42a15 17 0 1 1 30 0q-5 7 -10 1q-5 -6 -10 0q-5 6 -10 -1Z" fill="#9525AA"/><rect x="22" y="74" width="276" height="74" rx="6" fill="#FFFFFF"/><rect x="30.0" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="45.4" y="81.0" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="60.8" y="81.0" width="13" height="13" rx="2" fill="#9525AA"/><rect x="76.2" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="91.6" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="107.0" y="81.0" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="122.4" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="137.8" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="153.2" y="81.0" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="168.6" y="81.0" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="184.0" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="199.4" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="214.8" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="230.20000000000002" y="81.0" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="245.6" y="81.0" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="261.0" y="81.0" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="276.4" y="81.0" width="13" height="13" rx="2" fill="#9525AA"/><rect x="30.0" y="96.6" width="13" height="13" rx="2" fill="#9525AA"/><rect x="45.4" y="96.6" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="60.8" y="96.6" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="76.2" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="91.6" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="107.0" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="122.4" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="137.8" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="153.2" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="168.6" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="184.0" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="199.4" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="214.8" y="96.6" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="230.20000000000002" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="245.6" y="96.6" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="261.0" y="96.6" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="276.4" y="96.6" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="30.0" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="45.4" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="60.8" y="112.2" width="13" height="13" rx="2" fill="#9525AA"/><rect x="76.2" y="112.2" width="13" height="13" rx="2" fill="#9525AA"/><rect x="91.6" y="112.2" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="107.0" y="112.2" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="122.4" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="137.8" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="153.2" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="168.6" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="184.0" y="112.2" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="199.4" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="214.8" y="112.2" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="230.20000000000002" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="245.6" y="112.2" width="13" height="13" rx="2" fill="#9525AA"/><rect x="261.0" y="112.2" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="276.4" y="112.2" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="30.0" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="45.4" y="127.8" width="13" height="13" rx="2" fill="#9525AA"/><rect x="60.8" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="76.2" y="127.8" width="13" height="13" rx="2" fill="#9525AA"/><rect x="91.6" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="107.0" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="122.4" y="127.8" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="137.8" y="127.8" width="13" height="13" rx="2" fill="#0B1F35"/><rect x="153.2" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="168.6" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="184.0" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="199.4" y="127.8" width="13" height="13" rx="2" fill="#9525AA"/><rect x="214.8" y="127.8" width="13" height="13" rx="2" fill="#25AEC6"/><rect x="230.20000000000002" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="245.6" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="261.0" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/><rect x="276.4" y="127.8" width="13" height="13" rx="2" fill="#D9E2EC"/></svg></div>
+  <div class="case-body">
+    <h3>My compendium maps 206,928 splicing events in over 31 cancer types and points to 39 RNA-binding proteins that may regulate them</h3>
+    <p class="meta">Sole author of the code and the thesis · 2024</p>
+    <p class="primary-link"><a class="button button--external" href="https://mcgill.scholaris.ca/items/7c8592aa-dcad-4ef1-b7f6-92c63a108392">Thesis at McGill<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>TCGA</li><li>differential alternative splicing analysis</li><li>R</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>reproducible analysis</li><li>transparent reporting of limitations</li><li>collaborative data analysis</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-22">Learn more<span class="visually-hidden">: My compendium maps 206,928 splicing events in over 31 cancer types and points to 39 RNA-binding proteins that may regulate them</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="Cells resting in the valleys of an energy landscape" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 103.2L4 108.2L8 112.6L12 116.4L16 119.5L20 121.8L24 123.3L28 124.0L32 123.9L36 122.9L40 121.2L44 118.8L48 115.7L52 112.1L56 108.0L60 103.5L64 98.9L68 94.1L72 89.3L76 84.6L80 80.2L84 76.1L88 72.5L92 69.4L96 67.0L100 65.2L104 64.1L108 63.8L112 64.2L116 65.3L120 67.1L124 69.6L128 72.7L132 76.2L136 80.2L140 84.5L144 89.0L148 93.5L152 98.0L156 102.3L160 106.4L164 110.0L168 113.2L172 115.7L176 117.6L180 118.8L184 119.2L188 118.8L192 117.6L196 115.6L200 112.9L204 109.4L208 105.3L212 100.6L216 95.4L220 89.8L224 84.0L228 78.0L232 72.1L236 66.2L240 60.6L244 55.3L248 50.6L252 46.4L256 42.8L260 40.0L264 38.0L268 36.8L272 36.5L276 37.1L280 38.5L284 40.6L288 43.6L292 47.2L296 51.5L300 56.2L304 61.3L308 66.7L312 72.3L316 77.8L320 83.3L320 160L0 160Z" fill="#0B1F35"/><path d="M0 103.2L4 108.2L8 112.6L12 116.4L16 119.5L20 121.8L24 123.3L28 124.0L32 123.9L36 122.9L40 121.2L44 118.8L48 115.7L52 112.1L56 108.0L60 103.5L64 98.9L68 94.1L72 89.3L76 84.6L80 80.2L84 76.1L88 72.5L92 69.4L96 67.0L100 65.2L104 64.1L108 63.8L112 64.2L116 65.3L120 67.1L124 69.6L128 72.7L132 76.2L136 80.2L140 84.5L144 89.0L148 93.5L152 98.0L156 102.3L160 106.4L164 110.0L168 113.2L172 115.7L176 117.6L180 118.8L184 119.2L188 118.8L192 117.6L196 115.6L200 112.9L204 109.4L208 105.3L212 100.6L216 95.4L220 89.8L224 84.0L228 78.0L232 72.1L236 66.2L240 60.6L244 55.3L248 50.6L252 46.4L256 42.8L260 40.0L264 38.0L268 36.8L272 36.5L276 37.1L280 38.5L284 40.6L288 43.6L292 47.2L296 51.5L300 56.2L304 61.3L308 66.7L312 72.3L316 77.8L320 83.3" stroke="#25AEC6" stroke-width="4"/><circle cx="16.0" cy="110.5" r="6" fill="#9525AA"/><circle cx="29.0" cy="115.1" r="6" fill="#9525AA"/><circle cx="42.0" cy="111.1" r="6" fill="#9525AA"/><circle cx="23.0" cy="102.0" r="6" fill="#9525AA"/><circle cx="36.0" cy="101.9" r="6" fill="#9525AA"/><circle cx="171.0" cy="106.1" r="6" fill="#FFFFFF"/><circle cx="184.0" cy="110.2" r="6" fill="#FFFFFF"/><circle cx="197.0" cy="106.0" r="6" fill="#FFFFFF"/><circle cx="178.0" cy="97.3" r="6" fill="#FFFFFF"/><circle cx="191.0" cy="97.0" r="6" fill="#FFFFFF"/><circle cx="81.0" cy="70.1" r="6" fill="#25AEC6"/><circle cx="132.0" cy="67.2" r="6" fill="#25AEC6"/></svg></div>
+  <div class="case-body">
+    <h3>scMomentum infers gene networks for about 100,000 cells in about a minute on a dual-core laptop</h3>
+    <p class="meta">First author, lead developer · 2020</p>
+    <p class="primary-link"><a class="button button--external" href="https://doi.org/10.1101/2020.12.30.424887">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>single-cell RNA-seq</li><li>Python</li><li>gene regulatory network inference</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>collaborative software development</li><li>scientific co-authorship</li><li>fair method comparison</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-18">Learn more<span class="visually-hidden">: scMomentum infers gene networks for about 100,000 cells in about a minute on a dual-core laptop</span></button>
+  </div>
+</li><li class="case-card">
+  <div class="case-media"><svg viewBox="0 0 320 160" role="img" aria-label="Gene and disease mentions in three abstracts, combined into one association" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="16" width="150" height="34" rx="5" fill="#FFFFFF"/><rect x="34" y="24" width="126" height="6" rx="3.0" fill="#D9E2EC"/><rect x="34" y="36" width="110" height="6" rx="3.0" fill="#D9E2EC"/><rect x="34" y="24" width="28" height="6" rx="3.0" fill="#25AEC6"/><rect x="112" y="36" width="36" height="6" rx="3.0" fill="#9525AA"/><path d="M180 33C206 33 204 80 226 80" stroke="#6C7986" stroke-width="2"/><rect x="24" y="64" width="150" height="34" rx="5" fill="#FFFFFF"/><rect x="34" y="72" width="126" height="6" rx="3.0" fill="#D9E2EC"/><rect x="34" y="84" width="110" height="6" rx="3.0" fill="#D9E2EC"/><rect x="62" y="72" width="28" height="6" rx="3.0" fill="#25AEC6"/><rect x="124" y="84" width="36" height="6" rx="3.0" fill="#9525AA"/><path d="M180 81C206 81 204 80 226 80" stroke="#6C7986" stroke-width="2"/><rect x="24" y="112" width="150" height="34" rx="5" fill="#FFFFFF"/><rect x="34" y="120" width="126" height="6" rx="3.0" fill="#D9E2EC"/><rect x="34" y="132" width="110" height="6" rx="3.0" fill="#D9E2EC"/><rect x="40" y="120" width="28" height="6" rx="3.0" fill="#25AEC6"/><rect x="96" y="132" width="36" height="6" rx="3.0" fill="#9525AA"/><path d="M180 129C206 129 204 80 226 80" stroke="#6C7986" stroke-width="2"/><path d="M244.0 80.0L290.0 80.0" stroke="#0B1F35" stroke-width="4"/><circle cx="240.0" cy="80.0" r="13" fill="#25AEC6"/><circle cx="288.0" cy="80.0" r="13" fill="#9525AA"/></svg></div>
+  <div class="case-body">
+    <h3>GeDex retrieved 792,597 gene-disease associations, and 70% of its predictions were in none of the searched databases</h3>
+    <p class="meta">Co-first author, co-developer · 2019</p>
+    <p class="primary-link"><a class="button button--external" href="https://doi.org/10.1101/839704">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>natural language processing</li><li>Python</li><li>scikit-learn</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>collaborative software development</li><li>writing for diverse audiences</li><li>evidence-based decision making</li></ul></div>
+    <button type="button" class="button button--primary" data-case="case-19">Learn more<span class="visually-hidden">: GeDex retrieved 792,597 gene-disease associations, and 70% of its predictions were in none of the searched databases</span></button>
+  </div>
+</li></ul>
+        <button type="button" class="arrow arrow--previous" data-step="-1" aria-label="Previous case studies"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="arrow arrow--next" data-step="1" aria-label="Next case studies"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <p class="carousel-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="ai-ml" class="band band--alt">
+  <div class="inner">
+    <div class="section-head"><h2>AI/ML applications</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">I build agentic systems with Claude Code and the Claude API. The machine learning methods come from my research.</p>
+    <div id="agentic" class="subsection"><h3>Agentic systems</h3><div class="grid"><article class="card" id="card-10">
+  <h4>Pathway mapper, which compares a curriculum with what employers ask for</h4>
+  <p class="meta">Sole author · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This pipeline shows a training program which of the duties, skills and tools in the job market its courses cover, and which they miss. I adapted the method from my CV mapper, built the pipeline in one day with Nextflow and Claude, and ran it for a first education client the same day. The results stay provisional until an expert bioinformatician reviews them.</p>
+  
+</article><article class="card" id="card-9">
+  <h4>CV mapper, which matches a CV to bioinformatics job profiles</h4>
+  <p class="meta">Sole author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://drive.google.com/file/d/19sBEsPfC8gvJLHta3k4hKVIOahoXwyhn/view">Example report (PDF)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">The CV mapper shows people where they fit in the bioinformatics job market. It reports the three closest job profiles on the Atlas, the lines of the CV behind each match and the main skill gaps. I built it in four days as an nf-core Nextflow pipeline, and 127 people received their own report in a beta test.</p>
+  <button type="button" class="button button--secondary" data-case="case-9">Read the case study</button>
+</article><article class="card" id="card-8">
+  <h4>Data pipeline behind the Atlas of Bioinformatics Professions</h4>
+  <p class="meta">Sole designer and builder · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This pipeline grounds the Atlas in real job postings. Claude models turn each posting into a structured record, and code checks, groups and releases the results. I designed and built all of it, including 473 automated tests and a guard on API spending. The latest release holds 1,078 postings grouped into 15 job types.</p>
+  
+</article><article class="card" id="card-17">
+  <h4>Survey analysis with the Claude API</h4>
+  <p class="meta">Sole author · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I wrote an application that uses Claude to sort open-ended survey answers into themes, and ran it on three questions from BioinfoPro&#x27;s community survey. The leading concern about AI, across every type of respondent, was over-reliance on unverified output. Claude assigns the themes and code computes every number, so the reports can be reproduced.</p>
+  
+</article><article class="card" id="card-16">
+  <h4>Shared knowledge base for AI agents in four projects</h4>
+  <p class="meta">Sole author · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">The AI agents in four BioinfoPro projects work from one library of 18 reference files, so an update in one place reaches them all. I designed the library and wrote everything in it except the licensed ISO standard, from the founding documents to the brand guidelines.</p>
+  
+</article><article class="card" id="card-15">
+  <h4>AI advisors that cite their sources, for a certification pilot</h4>
+  <p class="meta">Sole designer and builder · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed four AI agents to advise on BioinfoPro&#x27;s certification pilot with Seqera. Each one answers from a named authority, such as the ISO/IEC 17024:2026 standard for certifying professionals or the Nextflow documentation. It cites the source and says when the source has no answer, so its advice can be checked.</p>
+  
+</article></div></div><div id="ml" class="subsection"><h3>Machine learning methods</h3><div class="grid"><article class="card" id="card-20">
+  <h4>GEDI, generative model for single-cell data (Nature Communications)</h4>
+  <p class="meta">Co-author, 3rd of 4 · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://www.nature.com/articles/s41467-024-50963-0">Article in Nature Communications<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">GEDI is a Bayesian generative model for single-cell RNA-seq data from many samples and conditions, published in Nature Communications. I validated the method on the COVID-19 dataset, as part of the analysis led by the first author, and reviewed the manuscript.</p>
+  
+</article><article class="card" id="card-18">
+  <h4>scMomentum, gene regulatory networks from single-cell data</h4>
+  <p class="meta">First author, lead developer · 2020</p>
+  <ul class="links"><li><a class="button button--external" href="https://doi.org/10.1101/2020.12.30.424887">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/scMomentum">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">scMomentum infers which genes regulate each other in each cell type from single-cell RNA-seq data alone, without time-series or perturbation experiments. In the preprint it built networks for about 100,000 cells in about a minute, where GENIE3 and GRNBOOST2 could not finish within a day. The work was presented at ICML 2020.</p>
+  <button type="button" class="button button--secondary" data-case="case-18">Read the case study</button>
+</article><article class="card" id="card-19">
+  <h4>GeDex, which finds gene-disease associations in the literature</h4>
+  <p class="meta">Co-first author, co-developer · 2019</p>
+  <ul class="links"><li><a class="button button--external" href="https://doi.org/10.1101/839704">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://bitbucket.org/rolayo/gedex_bitbucket.git">Archived code on Software Heritage<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://hub.docker.com/r/laigen/gedex">Docker image<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">Links between genes and diseases are scattered across thousands of papers. GeDex reads a set of PubMed articles and makes one consensus call for each gene-disease pair. On curated data it reached a mean f-score of 0.77, against 0.57 for a co-occurrence baseline. I co-developed the system, ran its model selection and built its curated corpus.</p>
+  <button type="button" class="button button--secondary" data-case="case-19">Read the case study</button>
+</article></div></div>
+  </div>
+</section><section id="business" class="band">
+  <div class="inner">
+    <div class="section-head"><h2>Business development</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">This section covers the partnerships I worked on, the early work of my startup BioinfoPro, and the entrepreneurship programs I trained in.</p>
+    <div id="partnerships" class="subsection"><h3>Partnerships</h3><div class="grid"><article class="card" id="card-58">
+  <h4>Certification exam pilot with Seqera</h4>
+  <p class="meta">Designer, as founder · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This pilot tests whether a bioinformatics certification exam can be built, delivered and evaluated on the Seqera platform, including how candidates work with AI during the exam. I designed it as founder of BioinfoPro, with Seqera and a university genomics program as partners. The pilot is under way.</p>
+  
+</article><article class="card" id="card-elixir-wg">
+  <h4>Working group linking Mexican scientists with ELIXIR and EMBL-EBI</h4>
+  <p class="meta">Founder of the working group · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I started this working group to connect Mexican scientists with the Canadian Bioinformatics Hub and with two European organizations, ELIXIR and EMBL-EBI. The group is still active, and it organized a two-week ELIXIR workshop in Mexico in November 2026.</p>
+  
+</article><article class="card" id="card-lifebit">
+  <h4>Lifebit sponsorship of the 2026 national CBH conference</h4>
+  <p class="meta">Negotiator and author of the prospectus · 2025 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I negotiated a CAD 20,000 sponsorship from Lifebit, the highest for the national conference that the Canadian Bioinformatics Hub (CBH) held in 2026. I also wrote the prospectus that sets out the sponsorship tiers.</p>
+  
+</article><article class="card" id="card-carpentries">
+  <h4>Collaboration with The Carpentries</h4>
+  <p class="meta">Initiator and relationship lead · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I led the Canadian Bioinformatics Hub&#x27;s collaboration with The Carpentries and facilitated its high-level meetings, which laid the foundation for a strategic partnership. The Hub also held a membership that reserved 17 instructor seats for September 2025.</p>
+  
+</article><article class="card" id="card-52">
+  <h4>Training partnership with Roche</h4>
+  <p class="meta">Initiator and contract lead · 2022 to 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I started a training partnership between F. Hoffmann-La Roche in Basel and the McGill Initiative in Computational Medicine (MiCM), a student-run organization, and ran all of its contracts. Three pilot workshops led to a contract for four more. The partnership brought in CAD 16,343 in its first year and reached 49 Roche participants by March 2024.</p>
+  
+</article></div></div><div id="startup" class="subsection"><h3>BioinfoPro startup work</h3><div class="grid"><article class="card" id="card-12">
+  <h4>Customer discovery for BioinfoPro</h4>
+  <p class="meta">Research lead · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I sourced and held 71 one-on-one meetings about hiring and skills in the bioinformatics workforce, and ran a survey that drew 145 responses. I approved 19 hypotheses and their thresholds before any data was scored, so that the analysis could not favour my own ideas.</p>
+  
+</article><article class="card" id="card-59">
+  <h4>AI-fluency proposal for a university genomics program</h4>
+  <p class="meta">Lead consultant · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I held five one-on-one meetings with a program&#x27;s senior leadership about adopting AI in education and research. The proposal that followed scopes a review of all 36 courses against job-market profiles, an AI-fluency review of six bioinformatics courses and an AI-fluency assessment of up to 60 students. The decision makers agreed to adopt it after one meeting with each of them.</p>
+  
+</article><article class="card" id="card-14">
+  <h4>AI reviewer for grant applications</h4>
+  <p class="meta">Sole builder; lead applicant · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This AI agent scores a draft funding application against the program&#x27;s published criteria, and it is barred from writing any of the text. I built it and used it for two review rounds on BioinfoPro&#x27;s application to Ontario Genomics&#x27; BioCreate program, which I drafted as lead applicant.</p>
+  
+</article><article class="card" id="card-13">
+  <h4>Market-sizing agent with traceable sources</h4>
+  <p class="meta">Sole designer and builder · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This AI agent estimates the size of a market segment in low, base and high scenarios, with a traceable source for every figure. It refuses to use any number it has not read in a source. I designed it and used it to size four customer segments for BioinfoPro.</p>
+  
+</article><article class="card" id="card-11">
+  <h4>BioinfoPro website, built with Claude Code agents</h4>
+  <p class="meta">Sole builder · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://bioinfopro.org">bioinfopro.org<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/bioinfopro/bioinfopro-website-dev">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I built bioinfopro.org, the website of the association I founded, with Claude Code. Three specialized agents and two reusable skills support the work on the site, and nothing is published without human approval.</p>
+  
+</article></div></div><div id="entrepreneurship" class="subsection"><h3>Entrepreneurship programs</h3><div class="grid"><article class="card" id="card-catalyst">
+  <h4>Innovation Factory Catalyst program</h4>
+  <p class="meta">Participant (current) · Since August 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I have been part of Innovation Factory&#x27;s Catalyst program since August 2026.</p>
+  
+</article><article class="card" id="card-linc">
+  <h4>Brock LINC Navigate</h4>
+  <p class="meta">Participant (completed) · January to July 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This entrepreneurship program trained me in Lean Startup methods, which I applied to BioinfoPro&#x27;s customer discovery.</p>
+  
+</article><article class="card" id="card-l2m">
+  <h4>Lab2Market Validate Foundations</h4>
+  <p class="meta">Participant (completed) · September to December 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This entrepreneurship program trained me in customer discovery: learning what people need before building for them. I applied it to BioinfoPro&#x27;s discovery interviews.</p>
+  
+</article></div></div>
+  </div>
+</section><section id="compbio" class="band band--alt">
+  <div class="inner">
+    <div class="section-head"><h2>Computational biology research</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">These are the methods, analyses and pipelines from my research in genomics and transcriptomics, with the tools and papers that came out of it.</p>
+    <div id="genomics" class="subsection"><h3>Genomics and transcriptomics</h3><div class="grid"><article class="card" id="card-26">
+  <h4>Single-cell trajectories and copy number in renal cell carcinoma</h4>
+  <p class="meta">Co-author, 21st of 32 · 2026 (work done in 2019)</p>
+  <ul class="links"><li><a class="button button--external" href="https://www.medrxiv.org/content/10.64898/2026.07.14.26357682v1">Preprint on medRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">During a 2019 internship at McGill University, I applied three trajectory methods, RNA velocity among them, to single-cell RNA-seq of a renal cell carcinoma xenograft, and identified cancer cells by copy-number signal in a published human kidney-tumour dataset. The 2026 medRxiv preprint credits this analysis.</p>
+  
+</article><article class="card" id="card-25">
+  <h4>Neuronal resilience to Alzheimer&#x27;s disease, imaging analysis (Molecular Neurodegeneration)</h4>
+  <p class="meta">Co-author, 8th of 20; sole author of the analysis code · 2025</p>
+  <ul class="links"><li><a class="button button--external" href="https://pubmed.ncbi.nlm.nih.gov/41035073/">Article on PubMed<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This study validated, at the protein level and in an independent autopsy cohort, the neuronal populations that single-nucleus RNA-seq had linked to cognitive resilience to Alzheimer&#x27;s disease. I designed the multiplex immunofluorescence analysis and performed it with one co-author. I also wrote the analysis code for it and for the reference mapping of the single-nucleus data.</p>
+  
+</article><article class="card" id="card-29">
+  <h4>Drug sensitivity and gene expression in glioblastoma lines</h4>
+  <p class="meta">Sole author of the analysis · 2024 to 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This analysis relates gene expression in glioblastoma lines to their drug response, which it treats as a continuous measure in place of fixed response groups. I designed it, wrote the code and wrote up the methods, as bioinformatics support for a collaborator&#x27;s project.</p>
+  
+</article><article class="card" id="card-24">
+  <h4>MPAQT, multi-platform isoform quantification</h4>
+  <p class="meta">Co-author, 11th of 14 · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://doi.org/10.1101/2024.07.11.603067">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">MPAQT is a probabilistic framework that combines short-read and long-read RNA-seq to quantify transcript isoforms in bulk and single-cell data. I contributed the isoform-specific quantifications of splicing events used to benchmark it.</p>
+  
+</article><article class="card" id="card-21">
+  <h4>TRex, a method for detecting splicing changes in tumours</h4>
+  <p class="meta">Sole author of the code · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/csglab/trex">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10383912">Method data on Zenodo (simulated)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10607249">Method data on Zenodo (TCGA)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10551883">Benchmark on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">Tumour samples differ in how many cancer cells they contain, and that difference distorts splicing results. TRex corrects for it, along with sex and age. On 25 simulated datasets it matched or outperformed rMATS and SUPPA2 in virtually all settings, with an average AUROC increase of 0.2. I co-designed the statistical model with my supervisor and wrote all the code.</p>
+  
+</article><article class="card" id="card-22">
+  <h4>Pan-cancer splicing compendium</h4>
+  <p class="meta">Sole author of the code and the thesis · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://mcgill.scholaris.ca/items/7c8592aa-dcad-4ef1-b7f6-92c63a108392">Thesis at McGill<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/csglab/hgthesis_lms">Thesis code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10551879">TCGA analysis on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10611685">Splicing regulators on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This compendium covers 206,928 splicing events in 10,247 TCGA samples from over 31 cancer types. It shows that tumour impurity biases splicing about as strongly as it biases gene expression, and it identifies 39 RNA-binding proteins with potential roles in cancer-associated splicing. I processed the data in 10,919 tasks on HPC clusters. My code is public on GitHub, and the results are on Zenodo.</p>
+  <button type="button" class="button button--secondary" data-case="case-22">Read the case study</button>
+</article><article class="card" id="card-31">
+  <h4>Biomarker analysis across seven immuno-oncology trials (Roche)</h4>
+  <p class="meta">Intern; sole author of the pipeline code · 2021 to 2022</p>
+  <p class="private">Details available on request</p>
+  <p class="body">At Roche pRED I pooled flow cytometry data from seven Roche-sponsored immuno-oncology trials to validate earlier findings on three T-cell biomarkers. The R functions I wrote to harmonize the trials&#x27; dosing schedules, following CDISC standards, became part of an internal package used to integrate clinical trial data across Roche teams.</p>
+  
+</article><article class="card" id="card-28">
+  <h4>JIVE versus PCA for longitudinal dietary patterns (British Journal of Nutrition)</h4>
+  <p class="meta">Co-author, 3rd of 5 · 2021</p>
+  <ul class="links"><li><a class="button button--external" href="https://pubmed.ncbi.nlm.nih.gov/34915946/">Article on PubMed<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This paper compared JIVE with PCA for summarizing the diet of a New Zealand birth cohort at ages 3.5, 7 and 11. JIVE gave three dietary patterns that kept the same interpretation across ages, while the third PCA pattern changed with age. I fitted the JIVE models and ran the comparison with PCA.</p>
+  
+</article><article class="card" id="card-23">
+  <h4>Isoform mRNA-stability workflow for the SNRPA1 study (Science)</h4>
+  <p class="meta">Co-author; sole author of the code · 2021</p>
+  <ul class="links"><li><a class="button button--external" href="https://www.science.org/doi/10.1126/science.abc7531">Article in Science<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/isoform-stability">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I built the isoform mRNA-stability analysis for the SNRPA1 study of prometastatic splicing, published in Science in 2021. The workflow quantifies transcripts from an RNA-seq time series of 32 samples and tests whether isoforms of the same gene differ in stability.</p>
+  
+</article><article class="card" id="card-30">
+  <h4>Single-cell CROP-seq screen of microRNAs and tRNA fragments</h4>
+  <p class="meta">Sole author of all code · 2021</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed the analysis of a collaborating lab&#x27;s pooled single-cell CROP-seq screen and wrote all of its code. I built a custom genome reference so that the screen&#x27;s synthetic constructs can be counted like any other gene, and a pipeline that identifies the constructs in each cell and runs on an HPC cluster.</p>
+  
+</article><article class="card" id="card-27">
+  <h4>Regression of regulatory-element changes on gene expression in renal cell carcinoma</h4>
+  <p class="meta">Sole author of the code and the report chapter · 2019</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I built regression models that relate the gain or loss of promoters and enhancers to expression changes in nearby genes and to transcription-factor binding. The models use distance-binned design matrices, and I co-designed their penalty weighting with my supervisor.</p>
+  
+</article></div></div><div id="infrastructure" class="subsection"><h3>Research data and computing infrastructure</h3><div class="grid"><article class="card" id="card-36">
+  <h4>AWS cloud computing connected to Seqera Platform</h4>
+  <p class="meta">Sole builder · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I set up an AWS account and connected it to Seqera Platform through AWS Batch, so that pipelines launched from Seqera can run on that account. I configured the access roles, the permissions and the storage by hand, without Seqera&#x27;s automated setup.</p>
+  
+</article><article class="card" id="card-33">
+  <h4>Drug signature library for PxN</h4>
+  <p class="meta">Sole author of the code · 2024 to 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I filtered 1,201,944 LINCS L1000 signatures down to 17,804 high-quality compound signatures and recorded the 200 genes that each compound raises and the 200 it lowers the most. Researchers who use PxN can compare their own pathways with these drug signatures.</p>
+  
+</article><article class="card" id="card-32">
+  <h4>PxN, a pathway network pipeline for drug repurposing</h4>
+  <p class="meta">Sole author of refactored code · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://hidelab.github.io/pxn/">Documentation site<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/pxn">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I rebuilt an inherited drug-repurposing pipeline and showed that the new version gives the same results, with 0 differences in 3,389,034 pair estimates. PxN runs within the infrastructure constraints of a tightly regulated clinical research centre, and I released it publicly with documentation and data.</p>
+  <button type="button" class="button button--secondary" data-case="case-32">Read the case study</button>
+</article><article class="card" id="card-34">
+  <h4>Data management framework for a multi-project lab</h4>
+  <p class="meta">Sole designer and builder · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://www.synapse.org/Synapse:syn58582366/wiki/627527">Framework on Synapse<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I designed a FAIR data management framework for a lab with many projects and consortium collaborations, and documented it for bench staff and computational users. It has 189 template folders and files, it is published on Synapse, and the lab still uses it.</p>
+  
+</article></div></div><div id="tools" class="subsection"><h3>Research software</h3><ul class="plain"><li><div class="tool-head"><h4>PxN</h4><a class="button button--external" href="https://github.com/larisa-msoto/pxn">Code on GitHub<span class="visually-hidden">: PxN</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A config-driven R pipeline that scores the correlation between every pair of gene sets across human expression data. I am the sole author of the refactored code.</p></li><li><div class="tool-head"><h4>GEDI</h4><a class="button button--external" href="https://github.com/csglab/GEDI">Code on GitHub<span class="visually-hidden">: GEDI</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A Bayesian generative model for single-cell RNA-seq data from many samples and conditions. As a contributing author, I validated it on the COVID-19 dataset.</p></li><li><div class="tool-head"><h4>MPAQT</h4><a class="button button--external" href="https://github.com/csglab/MPAQT">Code on GitHub<span class="visually-hidden">: MPAQT</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A framework that combines short-read and long-read RNA-seq to quantify transcript isoforms. As a contributing author, I supplied the splicing quantifications used to benchmark it.</p></li><li><div class="tool-head"><h4>TRex</h4><a class="button button--external" href="https://github.com/csglab/trex">Code on GitHub<span class="visually-hidden">: TRex</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A method for differential alternative splicing that adjusts for tumour purity, sex and age. I am the sole author of the code.</p></li><li><div class="tool-head"><h4>isoform-stability</h4><a class="button button--external" href="https://github.com/larisa-msoto/isoform-stability">Code on GitHub<span class="visually-hidden">: isoform-stability</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A workflow that tests whether isoforms of the same gene differ in mRNA stability, from an RNA-seq time series. I am the sole author of the code.</p></li><li><div class="tool-head"><h4>scMomentum</h4><a class="button button--external" href="https://github.com/larisa-msoto/scMomentum">Code on GitHub<span class="visually-hidden">: scMomentum</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A Python package that infers cell-type-specific gene regulatory networks and energy landscapes from single-cell RNA-seq data. I am the lead developer.</p></li><li><div class="tool-head"><h4>GeDex</h4><a class="button button--external" href="https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://bitbucket.org/rolayo/gedex_bitbucket.git">Archived code<span class="visually-hidden">: GeDex</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><p>A system that extracts gene-disease associations from the biomedical literature with frequency patterns and supervised learning. I co-developed it.</p></li></ul></div><div id="data-releases" class="subsection"><h3>Data releases</h3><ul class="link-list"><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.14879142">PxN input data (2025)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10666940">Input data for the thesis results notebooks (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10641433">Functional analysis of splicing events in TCGA (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10611685">Splicing regulators: RNA-binding protein analysis (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10607249">TRex method, part 2: TCGA data (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10606955">Supplementary data tables of the thesis (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10551879">TCGA splicing analysis (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10551883">TRex benchmark simulations (2024)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10383912">TRex method, part 1: simulated data (2023)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul></div><div id="publications" class="subsection"><h3>Peer-reviewed publications</h3><ul class="plain pubs"><li><p>Castanho, I., Naderi Yeganeh, P., Boix, C. A., Morgan, S. L., Mathys, H., Prokopenko, D., White, B., Soto, L. M., Pegoraro, G., Shah, S., Ploumakis, A., Kalavros, N., Bennett, D. A., Lange, C., Kim, D. Y., Bertram, L., Tsai, L.-H., Kellis, M., Tanzi, R. E., &amp; Hide, W. (2025). Molecular hallmarks of excitatory and inhibitory neuronal resilience to Alzheimer’s disease. <em>Molecular Neurodegeneration, 20</em>(1), Article 103. https://doi.org/10.1186/s13024-025-00892-3</p><a class="button button--external" href="https://pubmed.ncbi.nlm.nih.gov/41035073/">View on PubMed<span class="visually-hidden">: Molecular hallmarks of excitatory and inhibitory neuronal resilience to Alzheimer’s disease</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Madrigal, A., Lu, T., Soto, L. M., &amp; Najafabadi, H. S. (2024). A unified model for interpretable latent embedding of multi-sample, multi-condition single-cell data. <em>Nature Communications, 15</em>(1), Article 6573. https://doi.org/10.1038/s41467-024-50963-0</p><a class="button button--external" href="https://www.nature.com/articles/s41467-024-50963-0">Read in Nature Communications<span class="visually-hidden">: A unified model for interpretable latent embedding of multi-sample, multi-condition single-cell data</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Fish, L., Khoroshkin, M., Navickas, A., Garcia, K., Culbertson, B., Hänisch, B., Zhang, S., Nguyen, H. C. B., Soto, L. M., Dermit, M., Mardakheh, F. K., Molina, H., Alarcón, C., Najafabadi, H. S., &amp; Goodarzi, H. (2021). A prometastatic splicing program regulated by SNRPA1 interactions with structured RNA elements. <em>Science, 372</em>(6543), Article eabc7531. https://doi.org/10.1126/science.abc7531</p><a class="button button--external" href="https://www.science.org/doi/10.1126/science.abc7531">Read in Science<span class="visually-hidden">: A prometastatic splicing program regulated by SNRPA1 interactions with structured RNA elements</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Jones, M. B., Merchant, A., Morales-Soto, L., Thompson, J. M. D., &amp; Wall, C. R. (2021). The technique ‘joint and individual variance explained’ highlights persistent aspects of the diet using longitudinal food frequency data. <em>British Journal of Nutrition, 128</em>(10), 2054–2062. https://doi.org/10.1017/S0007114521004955</p><a class="button button--external" href="https://pubmed.ncbi.nlm.nih.gov/34915946/">View on PubMed<span class="visually-hidden">: The technique ‘joint and individual variance explained’ highlights persistent aspects of the diet using longitudinal food frequency data</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul></div><div id="preprints" class="subsection"><h3>Pre-prints</h3><ul class="plain pubs"><li><p>Madrigal, A., Kim, M., Mehrjoo, Z., Nishimura, T., Saatci, O., Osakwe, A., Zavacky, E., Moslemi, E., Glennon, K. I., Dankner, M., Maritan, S. M., Kuasne, H., Pilon, V., Monast, A., Soytas, M., Arseneault, M., Oikonomopoulos, S., Harutyunyan, A., Lu, T., . . . Najafabadi, H. S. (2026). <em>Single-cell gene programs define subtype identity and metastatic trajectories in renal cell carcinoma</em> [Preprint]. medRxiv. https://doi.org/10.64898/2026.07.14.26357682 (21st of 32 authors)</p><a class="button button--external" href="https://www.medrxiv.org/content/10.64898/2026.07.14.26357682v1">Read on medRxiv<span class="visually-hidden">: Single-cell gene programs define subtype identity and metastatic trajectories in renal cell carcinoma</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Apostolides, M., Wang, J., Saberi, A., Choi, B., Mittmann, T., Poursina, A., Mikaeili Namini, A., Salehi, D., Perron, G., Navickas, A., Soto, L. M., Sababi, A., Goodarzi, H., &amp; Najafabadi, H. S. (2024). <em>Accurate isoform quantification in bulk and single-cell RNA-seq by integrating multi-platform sequencing data and sequence-to-expression models</em> [Preprint]. bioRxiv. https://doi.org/10.1101/2024.07.11.603067</p><a class="button button--external" href="https://doi.org/10.1101/2024.07.11.603067">Read on bioRxiv<span class="visually-hidden">: Accurate isoform quantification in bulk and single-cell RNA-seq by integrating multi-platform sequencing data and sequence-to-expression models</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Soto, L. M., Bernal-Tamayo, J. P., Lehmann, R., Balsamy, S., Martinez-de-Morentin, X., Vilas-Zornoza, A., San-Martin, P., Prosper, F., Gomez-Cabrero, D., Kiani, N. A., &amp; Tegner, J. (2020). <em>scMomentum: Inference of cell-type-specific regulatory networks and energy landscapes</em> [Preprint]. bioRxiv. https://doi.org/10.1101/2020.12.30.424887</p><a class="button button--external" href="https://doi.org/10.1101/2020.12.30.424887">Read on bioRxiv<span class="visually-hidden">: scMomentum: Inference of cell-type-specific regulatory networks and energy landscapes</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Soto, L. M., Olayo-Alarcón, R., Velázquez-Ramírez, D. A., Munguía-Reyes, A., Balderas-Martínez, Y. I., Méndez-Cruz, C.-F., &amp; Collado-Vides, J. (2019). <em>GeDex: A consensus gene-disease event extraction system based on frequency patterns and supervised learning</em> [Preprint]. bioRxiv. https://doi.org/10.1101/839704</p><a class="button button--external" href="https://doi.org/10.1101/839704">Read on bioRxiv<span class="visually-hidden">: GeDex: A consensus gene-disease event extraction system based on frequency patterns and supervised learning</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul></div><div id="reports" class="subsection"><h3>Thesis and reports</h3><ul class="plain pubs"><li><p>Microcredentialing Working Group. (2026). <em>CO Credential Working Group final report</em> [Report]. Compute Ontario. (Working-group member and co-author)</p><a class="button button--external" href="https://static1.squarespace.com/static/5fdabf184103dc3d39174616/t/6a50f51eea63332459b4697e/1783690526530/Credentialing+Working+Group+Final+Report.pdf">Read the report (PDF)<span class="visually-hidden">: CO Credential Working Group final report</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Matimba, A., Nikolic, D., Bingöl, E. N., van Geest, G., Heil, K. F., Paladin, L., Burke, M., Palopoli, N., Carvajal-López, P., Julius, R., &amp; Maracaja-Coutinho, V. (2025). <em>Bioinformatics training on different scales - sharing knowledge and leveraging global connections</em> [Report]. Zenodo. https://doi.org/10.5281/zenodo.17373244 (Contributor)</p><a class="button button--external" href="https://zenodo.org/records/17373244">View on Zenodo<span class="visually-hidden">: Bioinformatics training on different scales - sharing knowledge and leveraging global connections</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><p>Morales Soto, L. (2024). <em>Alternative splicing programs in tumour development and progression</em> [Master’s thesis, McGill University]. https://doi.org/10.82308/27048</p><a class="button button--external" href="https://mcgill.scholaris.ca/items/7c8592aa-dcad-4ef1-b7f6-92c63a108392">Read at McGill<span class="visually-hidden">: Alternative splicing programs in tumour development and progression</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul></div>
+  </div>
+</section><section id="education" class="band">
+  <div class="inner">
+    <div class="section-head"><h2>Life sciences education</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">I work on the standards, programs and workshops that train life scientists in computational work. I have taught over 100 hours of live-coding training, rated 4.9 out of 5 by over 200 attendees.</p>
+    <div id="standards" class="subsection"><h3>Life sciences education standards</h3><div class="grid"><article class="card" id="card-55">
+  <h4>4D-Bio, an AI-fluency practice model for bioinformatics</h4>
+  <p class="meta">Sole author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://bioinfopro.org/4d-bio/">4D-Bio site<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/bioinfopro/4d-bio">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">4D-Bio is an open, community-maintained map of the skills a bioinformatician needs to use generative AI responsibly. It organizes skills from the ISCB Competency Framework v3.0 around Anthropic&#x27;s four AI-fluency capabilities: Delegation, Description, Discernment and Diligence. I wrote the model and its documentation site.</p>
+  
+</article><article class="card" id="card-62">
+  <h4>Microcredentials for Ontario researchers, working group report</h4>
+  <p class="meta">Working-group member, co-author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://static1.squarespace.com/static/5fdabf184103dc3d39174616/t/6a50f51eea63332459b4697e/1783690526530/Credentialing+Working+Group+Final+Report.pdf">Final report (PDF)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This report recommends a skill-based microcredential program in digital research infrastructure for Ontario researchers. The working group compared 10 microcredential frameworks and 4 digital credentialing tools. I was one of its 12 members, and I reviewed the European framework and several of the tools.</p>
+  
+</article><article class="card" id="card-65">
+  <h4>International session on bioinformatics training, GBES 2025</h4>
+  <p class="meta">Contributor to the Canada card · 2025</p>
+  <ul class="links"><li><a class="button button--external" href="https://zenodo.org/records/17373244">Session report on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This session at the Global Bioinformatics Education Summit collected 24 community cards on bioinformatics training around the world and paired ten common challenges with proposed solutions. I took part in person and contributed the program structure and governance of the Canadian Bioinformatics Hub to the card for Canada.</p>
+  
+</article><article class="card" id="card-64">
+  <h4>Accessibility checklist for bioinformatics event planners</h4>
+  <p class="meta">Originator, coordinator of the working group · 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This nine-page guide gives event organizers practical steps toward inclusive and accessible events. I proposed it at the 2025 Global Bioinformatics Education Summit, coordinated the working group there and combined its input into the first version. The Canadian Bioinformatics Hub uses it for its community events.</p>
+  
+</article></div></div><div id="cbh" class="subsection"><h3>Canadian Bioinformatics Hub (CBH)</h3><div class="grid"><article class="card" id="card-37">
+  <h4>Governance of six national advisory committees</h4>
+  <p class="meta">Platform Manager · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I co-chaired the six national advisory committees of the Canadian Bioinformatics Hub and set each one up with terms of reference. I facilitated 42 meetings that brought more than 50 advisors to agreement on platform initiatives. With the guidebook I wrote, two committees passed to other managers.</p>
+  
+</article><article class="card" id="card-38">
+  <h4>Operations for a national training platform</h4>
+  <p class="meta">Designer and owner · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I managed operations for a national training platform with a team of 15 people across six regional nodes. I gave the team one way of working, with shared templates, file conventions and a directory, and built a national dashboard of training and community activity.</p>
+  
+</article><article class="card" id="card-40">
+  <h4>New website for the Canadian Bioinformatics Hub</h4>
+  <p class="meta">Client-side project manager · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I managed the client side of the Hub&#x27;s new website, built by the vendor Tennis and kept within its approved budget. I audited every invoice, ran the biweekly meetings and reviewed the development tickets on GitHub.</p>
+  
+</article><article class="card" id="card-45">
+  <h4>Mentorship matching software</h4>
+  <p class="meta">Project lead, supervised the co-op developer · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">This software matches mentors and mentees for the Canadian Bioinformatics Hub, one to one, between peers or in groups. I led the project, designed the matching logic, and hired and supervised the co-op student developer who wrote the code. It was delivered on schedule and integrated into the Hub&#x27;s new website.</p>
+  
+</article><article class="card" id="card-41+42">
+  <h4>Year 1 reports to CIHR and the Platform Advisory Committee</h4>
+  <p class="meta">Sole drafter of both · 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I wrote both Year 1 reports of the Canadian Bioinformatics Hub: the required annual report to CIHR, its funder, and one to its Platform Advisory Committee. The CIHR report covers 49 capacity-building events and 1,065 trainee and mentee participants between 1 May 2024 and 30 April 2025.</p>
+  
+</article></div></div><div id="micm" class="subsection"><h3>McGill Initiative in Computational Medicine (MiCM)</h3><div class="grid"><article class="card" id="card-47">
+  <h4>Two MiCM constitutions and the handover to a new executive</h4>
+  <p class="meta">Author · 2022 to 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I wrote the two constitutions that let MiCM continue after its founders left. The 2024 revision grew the executive from four officers to six and added rules for succession, selection and sponsorship revenue. MiCM passed to an entirely new student executive in March 2024.</p>
+  
+</article><article class="card" id="card-46">
+  <h4>A student-led workshop program at McGill</h4>
+  <p class="meta">Founding President · 2022 to 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I founded and led a student-run training community at McGill that offers free, hands-on computational workshops taught by paid graduate students. During my tenure it ran 42 events and reached 562 unique participants. It still operates today and is now funded by McGill.</p>
+  
+</article><article class="card" id="card-50">
+  <h4>Hiring of MiCM instructors, teaching assistants and executives</h4>
+  <p class="meta">Recruitment lead · 2022 to 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I led recruitment for a program taught entirely by paid graduate students. I recruited 25 instructors and teaching assistants in the first year, and four new executives for 2023 to 2024. I wrote the recruitment calls and application forms and ran the interviews.</p>
+  
+</article><article class="card" id="card-48">
+  <h4>MiCM budget proposal and negotiation</h4>
+  <p class="meta">Author · 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I wrote an itemized 2024 budget proposal of CAD 27,590 for 30 events and 960 seats. After the negotiation with Graduate and Postdoctoral Studies, MiCM secured CAD 25,000 for 2024 to 2025, about 90% of the request.</p>
+  
+</article></div></div><div id="teaching" class="subsection"><h3>Teaching and workshop development</h3><div class="grid"><article class="card" id="card-77">
+  <h4>IDEA train-the-trainer program</h4>
+  <p class="meta">Co-designer · 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I co-designed this program with IDEA-STEM to build skills in inclusion, diversity, equity and accessibility (IDEA) across the Canadian Bioinformatics Hub. I contributed the workshop format, the session structure and the case studies.</p>
+  
+</article><article class="card" id="card-73">
+  <h4>UNIX command line and HPC workshop, three editions (MiCM)</h4>
+  <p class="meta">Sole author and instructor · 2021 to 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/larisa-msoto/micm_unixbasics">Materials on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I wrote this beginner workshop on the UNIX command line, shell scripting and HPC job submission, and taught it over three editions. Some sessions ran on Central European Time for a Roche audience in Basel.</p>
+  
+</article><article class="card" id="card-75">
+  <h4>MiCM workshop preparation guide and feedback survey</h4>
+  <p class="meta">Creator · 2022 to 2024</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I wrote the preparation guide that every MiCM workshop lead followed, and the survey that collected attendee feedback. In the March 2023 survey, 80% of attendees said the workshops improved their ability to do research.</p>
+  
+</article><article class="card" id="card-74">
+  <h4>How to Think in Code, a programming logic workshop (MiCM)</h4>
+  <p class="meta">Sole author and instructor · 2024</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/larisa-msoto/micm_thinkincode">Materials on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This two-hour workshop introduces programming logic to biomedical researchers who have never coded, without tying it to a programming language. I designed it and taught it on 2 February 2024 as the opening session of the MiCM Winter 2024 series.</p>
+  
+</article><article class="card" id="card-71">
+  <h4>Introduction to R, in an academic version and an industry version (MiCM)</h4>
+  <p class="meta">Sole author and instructor · 2022</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/larisa-msoto/micm_IntroRacademic">Academic version on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/micm_IntroToRforIndustry">Industry version on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I wrote and taught two beginner R courses: one for academic researchers, taught in a four-hour session, and one for a pharmaceutical-industry audience, taught in two three-hour sessions. Both build toward a capstone analysis of a COVID-19 PCR testing dataset.</p>
+  
+</article><article class="card" id="card-72">
+  <h4>Single-cell genomics workshop (MiCM)</h4>
+  <p class="meta">Sole author and instructor · 2021</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/larisa-msoto/micm_singlecell">Materials on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This introductory workshop takes participants from raw sequencing reads to RNA velocity in eight Jupyter notebooks. I wrote it, taught it and published a Docker image with all the R and Python tools, so participants need no local installation.</p>
+  
+</article></div></div>
+  </div>
+</section><section id="policy" class="band band--alt">
+  <div class="inner">
+    <div class="section-head"><h2>Program and policy design</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">I designed these programs and policies for the Canadian Bioinformatics Hub, a national research training platform.</p>
+    <div id="community-programs" class="subsection"><h3>Community programs</h3><div class="grid"><article class="card" id="card-66">
+  <h4>Partnership program that brought in 16 organizations</h4>
+  <p class="meta">Designer and lead · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed how organizations partner with the Canadian Bioinformatics Hub, from eligibility and benefits to the registration system for new partners. Sixteen new partner organizations joined over the year.</p>
+  
+</article><article class="card" id="card-67">
+  <h4>National sponsorship program for community events</h4>
+  <p class="meta">Designer and lead · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed this program of the Canadian Bioinformatics Hub, which sponsors community events and includes an IDEA supplement and an Indigenous supplement. I also wrote its review process. I mentored the Community Manager on the first version, and they now run the program independently.</p>
+  
+</article><article class="card" id="card-78">
+  <h4>National training awards with double-blind review</h4>
+  <p class="meta">Designer and lead · 2025</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed the training awards of the Canadian Bioinformatics Hub, with categories for equity-owed trainees and a double-blind review. The first cycle launched on 15 April 2025. I also ran the review that led to the choice of AwardSpring as the awards platform, then handed the program to the Platform Training Manager.</p>
+  
+</article></div></div><div id="national-policies" class="subsection"><h3>National policies</h3><div class="grid"><article class="card" id="card-70">
+  <h4>National communications, built from zero</h4>
+  <p class="meta">Founder and lead of the communications team · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">The Canadian Bioinformatics Hub started with no national channels of its own. I founded its communications team and wrote the guidebook that sets how it communicates in English and French. The LinkedIn page grew from 0 to 2,639 followers and the mailing list from 0 to about 600 subscribers.</p>
+  
+</article><article class="card" id="card-63">
+  <h4>National framework for inclusion and accessibility</h4>
+  <p class="meta">Lead and sole drafter · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">As co-chair of the IDEA Committee, I led and drafted the Canadian Bioinformatics Hub&#x27;s framework for inclusion, diversity, equity and accessibility. It sets shared vocabulary and commitments for the Hub&#x27;s training and community activities, and it includes the feedback of nine other committee members.</p>
+  
+</article></div></div>
+  </div>
+</section><section id="community" class="band">
+  <div class="inner">
+    <div class="section-head"><h2>Community and volunteering</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+    <p class="lead">I have built or helped run these public resources, community spaces and scientific events.</p>
+    <div id="community-work" class="subsection"><h3>Community</h3><div class="grid"><article class="card" id="card-61">
+  <h4>BioinfoPro community on Discord</h4>
+  <p class="meta">Founder · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://discord.gg/8tfEZV2j2s">Join the Discord server<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">I launched and run BioinfoPro&#x27;s community on Discord, where more than 50 trainees and working professionals can speak freely as peers.</p>
+  
+</article><article class="card" id="card-56">
+  <h4>Atlas of Bioinformatics Professions</h4>
+  <p class="meta">Sole author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://bioinfopro.org/atlas-of-professions/">Atlas of Bioinformatics Professions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">The Atlas is a public, interactive map of what bioinformatics jobs involve. It groups 1,055 job postings from 273 employers in 31 countries by the duties and skills they ask for. I built the site with Claude Code, along with a release process that keeps private details out of the public version.</p>
+  <button type="button" class="button button--secondary" data-case="case-56">Read the case study</button>
+</article><article class="card" id="card-57">
+  <h4>“The Bug Nobody Has Caught”, an essay on the BioinfoPro Substack</h4>
+  <p class="meta">Sole author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://bioinfopro.substack.com/p/the-bug-nobody-has-caught">Essay on Substack<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">My essay argues that silent logical errors are routine in bioinformatics, that unverified AI use makes them worse, and that losing entry-level roles threatens the expertise that catches them. It reports my survey of 145 people and my 36 interviews, and it reached 75,000 views in its first week.</p>
+  <button type="button" class="button button--secondary" data-case="case-57">Read the case study</button>
+</article><article class="card" id="card-60">
+  <h4>Expert consultation on what bioinformaticians do</h4>
+  <p class="meta">Designer · 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I designed this consultation to find where experienced bioinformaticians disagree about what the job is. It involved seven practitioners from different sectors. Five of them returned reviews of job profiles drawn from real postings, and the session then ran asynchronously.</p>
+  
+</article><article class="card" id="card-76">
+  <h4>Data Carpentry genomics organization lesson</h4>
+  <p class="meta">Maintainer, not a content author · 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://github.com/datacarpentry/organization-genomics">Lesson repository on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">Since May 2026 I have been a maintainer of the Data Carpentry lesson &quot;Project Organization and Management for Genomics&quot;. I manage its GitHub issues and review pull requests. The lesson content comes from 50 community contributors.</p>
+  
+</article></div></div><div id="events" class="subsection"><h3>Scientific event planning</h3><div class="grid"><article class="card" id="card-elixir">
+  <h4>Taller ELIXIR-México de Recursos de Datos y Conocimiento, a two-week workshop at UNAM</h4>
+  <p class="meta">Organizing team, project manager and co-facilitator · 16 to 27 November 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://laboratorio-de-biologia-computacional.github.io/taller-elixir-mexico-2026/">Workshop site<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">This two-week workshop covered data and knowledge resources for the life sciences. I was on the organizing team, where I contributed to the scientific program, managed the project during planning and co-facilitated the first week.</p>
+  
+</article><article class="card" id="card-69">
+  <h4>National bioinformatics conference, 2026</h4>
+  <p class="meta">Organizing committee member · 2025 to 2026</p>
+  <ul class="links"><li><a class="button button--external" href="https://www.iscb.org/cbhc2026/home">Conference website<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+  <p class="body">The Canadian Bioinformatics Hub held this conference in Toronto in May 2026. I designed the structure of its program, which moves from data to methods to discoveries. I reviewed all the abstract submissions, selected the speakers for two sessions with the session co-chairs, and planned the careers workshop.</p>
+  
+</article><article class="card" id="card-hackathon">
+  <h4>National hackathon with Seqera, AWS and The Carpentries</h4>
+  <p class="meta">Initiator · 2024 to 2026</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I initiated a federated national hackathon for the Canadian Bioinformatics Hub, and secured guidance and in-kind support for it from Seqera, AWS and The Carpentries.</p>
+  
+</article><article class="card" id="card-bootcamp">
+  <h4>Transcriptomics bootcamp at McGill (MiCM)</h4>
+  <p class="meta">Lead organizer · 1 December 2022</p>
+  <p class="private">Details available on request</p>
+  <p class="body">I led this bootcamp from idea to delivery and designed its scientific program, with two day-long streams and an invited keynote. It drew 60 attendees.</p>
+  
+</article></div></div>
+  </div>
+</section>
+
+  <section id="credentials" class="band band--alt">
+    <div class="inner">
+      <div class="section-head"><h2>Education and credentials</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+      <div id="degrees" class="subsection"><h3>Education</h3><ul class="plain titled"><li><h4>MSc in Human Genetics (thesis)</h4><p>McGill University, granted February 2024. GPA 4.0 out of 4.0. My thesis is &quot;Alternative splicing programs in tumour development and progression&quot;.</p></li><li><h4>BSc in Genomic Sciences</h4><p>Universidad Nacional Autónoma de México (UNAM), granted May 2020. GPA 9.8 out of 10. I was valedictorian of the 2020 class.</p></li></ul></div><div id="certificates" class="subsection"><h3>Certifications and training</h3><ul class="plain titled"><li><h4>Hello Nextflow</h4><p>Seqera, awarded 2 October 2026. I passed the test at the end of Nextflow Training Week.</p></li><li><h4>Certified Carpentries Instructor</h4><p>The Carpentries, awarded 10 November 2025. I am qualified to teach the core curriculum of Data Carpentry, Library Carpentry and Software Carpentry.</p></li><li><h4>Introduction to Research Security</h4><p>CIHR, completed in 2025.</p></li><li><h4>Biomedical Research Ethics Tutorial</h4><p>CITI Program, completed 8 December 2024 and valid until 8 December 2029.</p></li><li><h4>Responsible Conduct of Research, Life Science (Canada)</h4><p>CITI Program, completed 7 December 2024 and valid until 7 December 2029.</p></li><li><h4>Core Competency Module for Sex and Gender in Biomedical Research</h4><p>CIHR Institute of Gender and Health.</p></li></ul></div>
+    </div>
+  </section>
+
+  <section id="funding" class="band">
+    <div class="inner">
+      <div class="section-head"><h2>Funding and awards</h2><a class="button button--secondary" href="#top">Back to top</a></div>
+      <ul class="plain"><li>CIHR Institute of Genetics planning grant for a coding-free introduction to bioinformatics; nominated principal applicant; CAD 10,000 requested and awarded · 2025</li><li>Mitacs Globalink Graduate Fellowship · 2020 to 2024</li><li>Gabino Barreda medal, valedictorian of the 2020 class, BSc in Genomic Sciences, UNAM · 2020</li><li>KAUST Visiting Student Research Program (VSRP) fellowship · 2019 to 2020</li><li>Mitacs Globalink Research Scholarship, McGill University · 2019</li><li>Summer Research Scholarship, University of Auckland · 2018 to 2019</li><li>Beca de Métodos de Investigación, UNAM · 2017 to 2019</li><li>Second place (level A), XXV National Chemistry Olympiad, Mexican Academy of Sciences · 2016</li></ul>
+    </div>
+  </section>
+</div>
+</div>
+</main>
+<dialog id="case-56" aria-labelledby="case-56-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-56-title" tabindex="-1" autofocus>The Atlas of Bioinformatics Professions maps 1,055 job postings from 273 employers in 31 countries</h2>
+    <p class="formal-title">Atlas of Bioinformatics Professions and its guarded release process</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Sole author · 2026</dd></div>
+      <div><dt>Position</dt><dd>Founder and Director, BioinfoPro</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://bioinfopro.org/atlas-of-professions/">Atlas of Bioinformatics Professions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>Students, educators and employers lacked a shared picture, grounded in evidence, of what bioinformatics jobs involve.</p></div><div class="field"><h3>Solution</h3><p>I built a multi-agent Claude pipeline that runs headless, with human approval gates, and turns 1,078 job postings into schema-checked records grouped into 15 job types. I evaluated Claude models in systematic trials and replaced the model with code wherever code was sufficient. The public site is an interactive D3 map.</p></div><div class="field"><h3>Impact</h3><p>The Atlas is live with 1,055 postings from 273 employers in 31 countries. It feeds the CV mapper, and its deploy workflow has run nine times without a failure.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>Claude Code</li><li>Python</li><li>data visualization</li><li>GitHub Actions</li><li>D3</li><li>GitHub Pages</li><li>Git</li><li>GitHub</li><li>GitHub Releases</li><li>Bash</li><li>Open Graph</li><li>Sankey diagram</li><li>Tally</li><li>UMAP</li><li>ARIA</li><li>CODEOWNERS</li><li>CSS</li><li>d3-sankey</li><li>Dependabot</li><li>HTML</li><li>JavaScript</li><li>rsync</li><li>sha256 checksum verification</li><li>SVG</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>public communication of data</li><li>designing for multiple audiences</li><li>human approval before publishing</li><li>reproducible deployment</li><li>security awareness</li><li>science communication</li><li>documentation discipline</li><li>inclusive design</li><li>accessibility awareness</li><li>least-privilege design</li><li>self-directed work</li><li>separating public and internal files</li><li>version control discipline</li></ul></div>
+  </div>
+</dialog><dialog id="case-9" aria-labelledby="case-9-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-9-title" tabindex="-1" autofocus>CV mapper matched 127 CVs to bioinformatics job profiles and sent each person a report on their skill gaps</h2>
+    <p class="formal-title">CV mapper, an nf-core Nextflow pipeline that places a CV on the Atlas of Bioinformatics Professions</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Sole author · 2026</dd></div>
+      <div><dt>Position</dt><dd>Founder and Director, BioinfoPro</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://drive.google.com/file/d/19sBEsPfC8gvJLHta3k4hKVIOahoXwyhn/view">Example report (PDF)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>The Atlas shows what each job type asks for. A reader still has to work out where their own CV fits and which skills it lacks.</p></div><div class="field"><h3>Solution</h3><p>I built an nf-core Nextflow pipeline of 13 containerized modules in four days. It places a CV on the Atlas and reports the three closest job profiles, the CV lines behind each match and the priority gaps.</p></div><div class="field"><h3>Impact</h3><p>In a beta test, the pipeline produced 127 reports from a first batch of consented CVs. On 24 November 2026, every report was emailed to the person who had submitted the CV. The thresholds stay provisional until a calibration step with labelled CVs exists.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>Nextflow</li><li>nf-core</li><li>Claude API</li><li>Python</li><li>Docker</li><li>Claude Code</li><li>Claude Code subagents</li><li>nf-schema</li><li>nf-test</li><li>python-docx</li><li>Apptainer</li><li>pytest</li><li>interpretable machine learning</li><li>PyTorch</li><li>permutation test</li><li>SQLite</li><li>cosine similarity</li><li>Gmail API</li><li>Google API</li><li>Hugging Face Hub</li><li>JSON Schema</li><li>k-nearest neighbours</li><li>OAuth</li><li>Parquet</li><li>pdfplumber</li><li>prompt caching</li><li>pypdfium2</li><li>reference mapping</li><li>sentence-transformers</li><li>spaCy</li><li>structured outputs</li><li>Symphony</li><li>Tally</li><li>truncated SVD</li><li>uv</li><li>WeasyPrint</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>privacy-conscious design</li><li>user testing</li><li>spec-driven development</li><li>transparent reporting of limitations</li><li>evidence-based decision making</li><li>beta testing</li><li>unit testing</li><li>documentation discipline</li><li>reproducible analysis</li><li>decision logging</li><li>self-directed work</li><li>version control discipline</li></ul></div>
+  </div>
+</dialog><dialog id="case-57" aria-labelledby="case-57-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-57-title" tabindex="-1" autofocus>My essay on silent coding errors in bioinformatics reached 75,000 views in its first week</h2>
+    <p class="formal-title">The Bug Nobody Has Caught, an essay built on a survey of 145 people and 36 interviews</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Sole author · 2026</dd></div>
+      <div><dt>Position</dt><dd>Founder and Director, BioinfoPro</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://bioinfopro.substack.com/p/the-bug-nobody-has-caught">Essay on Substack<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>In a survey and in interviews, bioinformaticians described logical errors in code that were caught late. Their leading concern about AI, across every type of respondent, was over-reliance on unverified output.</p></div><div class="field"><h3>Solution</h3><p>I surveyed 145 people, conducted 36 interviews and analyzed 1,070 job postings, then wrote a 3,026-word essay on what the evidence shows. A Claude API application coded the open-ended answers into themes, with every count computed in code.</p></div><div class="field"><h3>Impact</h3><p>The essay reached 75,000 views in its first week. What I learned in those conversations also led to the Atlas of Bioinformatics Professions and the CV mapper.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>survey design</li><li>qualitative interviewing</li><li>thematic analysis</li><li>Claude API</li><li>job-posting analysis</li><li>Claude Code</li><li>Claude Opus</li><li>Python</li><li>descriptive statistics</li><li>evidence grading</li><li>Substack</li><li>JSON Schema</li><li>qualitative coding</li><li>sentiment analysis</li><li>structured outputs</li><li>TSV</li><li>customer discovery</li><li>Lean Startup</li><li>scenario analysis</li><li>sensitivity analysis</li><li>Strategyzer</li><li>Tally</li><li>TAM/SAM/SOM market sizing</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>stakeholder interviewing</li><li>science communication</li><li>writing for a professional community</li><li>advocacy for professional standards</li><li>transparent reporting of limitations</li><li>reproducible analysis</li><li>acknowledging contributors</li><li>stating the limits of a sample</li><li>consistent project layout</li><li>single source of truth for data</li><li>adversarial self-review</li><li>customer relationships</li><li>hypothesis-driven analysis planning</li><li>reporting negative results</li></ul></div>
+  </div>
+</dialog><dialog id="case-32" aria-labelledby="case-32-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-32-title" tabindex="-1" autofocus>I refactored PxN into a public pipeline with 0 differences from the original across 3,389,034 pair estimates</h2>
+    <p class="formal-title">PxN, a config-driven R pipeline for pathway coexpression networks and drug repurposing</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Sole author of refactored code · 2024</dd></div>
+      <div><dt>Position</dt><dd>Computational Biologist, Beth Israel Deaconess Medical Center, Harvard Medical School</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://hidelab.github.io/pxn/">Documentation site<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/pxn">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.14879142">Input data on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>The lab&#x27;s drug-repurposing work depended on a pipeline inherited from earlier lab members, and it had to run within the infrastructure constraints of a tightly regulated clinical research centre.</p></div><div class="field"><h3>Solution</h3><p>I refactored the pipeline into three config-driven stages, wrote a job-array emulator to parallelize it on the available infrastructure, and checked the result against the legacy output.</p></div><div class="field"><h3>Impact</h3><p>The refactor showed 0 differences across 3,389,034 pair estimates. PxN is public, with an eight-page documentation site, its input data on Zenodo and five recorded versions.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>R</li><li>bulk RNA-seq</li><li>benchmarking</li><li>Slurm</li><li>config-driven pipeline design</li><li>GitHub Actions</li><li>Git</li><li>GitHub</li><li>GitHub Pages</li><li>numerical equivalence testing</li><li>GTEx</li><li>Slurm job arrays</li><li>SGE</li><li>parallel computing</li><li>conda</li><li>weighted Z-test</li><li>FDR correction</li><li>Bash</li><li>Jupyter</li><li>Zenodo</li><li>biomaRt</li><li>circlize</li><li>code refactoring</li><li>ComplexHeatmap</li><li>corpcor</li><li>data.table</li><li>Dependabot</li><li>dplyr</li><li>Ensembl BioMart</li><li>furrr</li><li>future</li><li>gene identifier mapping</li><li>Genedex</li><li>ggplot2</li><li>ggpubr</li><li>ggVennDiagram</li><li>HGU133plus2 microarray</li><li>Jaccard index</li><li>Jekyll</li><li>Just the Docs</li><li>metap</li><li>MSigDB</li><li>partial correlation</li><li>pathway coexpression network</li><li>PCxN</li><li>purrr</li><li>roxygen2</li><li>shrinkage correlation</li><li>tidyr</li><li>UCSC Xena</li><li>vectorization</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>working with inherited code</li><li>validating changes against a baseline</li><li>user-facing documentation</li><li>open-source release</li><li>knowledge hand-over</li><li>parameterized pipelines</li><li>documentation discipline</li><li>release notes</li><li>seeing work through to release</li><li>attribution of inherited code</li><li>incremental refactoring</li><li>modular code design</li><li>resource-aware use of shared servers</li><li>runtime logging</li><li>self-directed work</li></ul></div>
+  </div>
+</dialog><dialog id="case-22" aria-labelledby="case-22-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-22-title" tabindex="-1" autofocus>My compendium maps 206,928 splicing events in over 31 cancer types and points to 39 RNA-binding proteins that may regulate them</h2>
+    <p class="formal-title">Pan-cancer splicing compendium of TCGA and the RNA-binding proteins behind it</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Sole author of the code and the thesis · 2024</dd></div>
+      <div><dt>Position</dt><dd>Graduate Computational Biology Research Scientist, McGill University</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://mcgill.scholaris.ca/items/7c8592aa-dcad-4ef1-b7f6-92c63a108392">Thesis at McGill<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/csglab/hgthesis_lms">Thesis code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10551879">TCGA analysis on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10611685">Splicing regulators on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/csglab/trex">TRex code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10607249">TRex results for TCGA on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10641433">Functional analysis on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10666940">Notebook input data on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://doi.org/10.5281/zenodo.10606955">Supplementary tables on Zenodo<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>Tumour samples differ in how many cancer cells they contain, and this impurity had not been systematically addressed in splicing analysis. It was also an open question which RNA-binding proteins drive the splicing changes seen across cancers.</p></div><div class="field"><h3>Solution</h3><p>I quantified RNA-seq data from 10,247 TCGA samples and measured 206,928 splicing events of seven types. With TRex, the method I co-designed with my supervisor, I modelled 8,633 transcriptomes from 24 cancer types while adjusting for impurity, sex and age. I then tested how the binding motifs of RNA-binding proteins relate to the tumour-associated changes in 20 cancer types, using affinity scans run by a lab colleague.</p></div><div class="field"><h3>Impact</h3><p>The compendium reports 147,268 events with a significant association in at least one cancer type, and intron retention is the mechanism most often dysregulated. It identifies 39 RNA-binding proteins with potential roles in cancer-associated splicing, which need further analysis to confirm. My code is public on GitHub, and the results are on Zenodo.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>TCGA</li><li>differential alternative splicing analysis</li><li>R</li><li>RNA-binding protein motif analysis</li><li>Slurm job arrays</li><li>orthogonal validation</li><li>cross-validation</li><li>single-cell RNA-seq</li><li>TCGAbiolinks</li><li>BSgenome</li><li>Compute Canada</li><li>linear regression</li><li>ordinary least squares regression</li><li>FDR correction</li><li>Bash</li><li>Jupyter</li><li>DESeq2</li><li>Zenodo</li><li>ABSOLUTE</li><li>bigutilsr</li><li>biomaRt</li><li>CellMarker</li><li>ComplexHeatmap</li><li>confounder adjustment</li><li>cowplot</li><li>dplyr</li><li>ESTIMATE</li><li>fgsea</li><li>furrr</li><li>GDC API</li><li>GEDI</li><li>gene set over-representation analysis</li><li>ggplot2</li><li>ggsashimi</li><li>hierarchical clustering</li><li>inferCNV</li><li>least-squares optimization</li><li>local outlier factor</li><li>Mahalanobis distance</li><li>MSigDB</li><li>patchwork</li><li>principal component analysis</li><li>RSeQC</li><li>Salmon</li><li>samtools</li><li>sashimi plots</li><li>SingleCellExperiment</li><li>Spearman correlation</li><li>t-SNE</li><li>tumour purity estimation</li><li>tximport</li><li>UMAP</li><li>AffiMx</li><li>Biostrings</li><li>caret</li><li>CISBP-RNA</li><li>cluster</li><li>differential expression analysis</li><li>factoextra</li><li>GenomicRanges</li><li>k-means clustering</li><li>MoSBAT</li><li>Pearson correlation</li><li>purrr</li><li>silhouette analysis</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>reproducible analysis</li><li>transparent reporting of limitations</li><li>collaborative data analysis</li><li>restartable pipeline design</li><li>resource-aware use of shared servers</li><li>data validation checks</li><li>parameterized pipelines</li><li>open-source release</li><li>figure data provenance</li><li>provenance tracking</li><li>documenting filtering decisions</li><li>explicit error handling</li><li>reusing shared data</li><li>runtime logging</li><li>self-critical review</li><li>hypothesis-driven analysis planning</li><li>modular code design</li></ul></div>
+  </div>
+</dialog><dialog id="case-18" aria-labelledby="case-18-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-18-title" tabindex="-1" autofocus>scMomentum infers gene networks for about 100,000 cells in about a minute on a dual-core laptop</h2>
+    <p class="formal-title">scMomentum, regulatory networks and energy landscapes from single-cell data</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>First author, lead developer · 2020</dd></div>
+      <div><dt>Position</dt><dd>Bioinformatics Research Intern, Living Systems Laboratory, King Abdullah University of Science and Technology (KAUST)</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://doi.org/10.1101/2020.12.30.424887">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://github.com/larisa-msoto/scMomentum">Code on GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>Inferring gene regulatory networks from single-cell data usually calls for time-series or perturbation experiments, and existing methods were slow on large datasets.</p></div><div class="field"><h3>Solution</h3><p>I co-designed the model and led the development of scMomentum, a Python package that infers directed, signed and weighted networks for each cell type, along with energy landscapes, from single-cell RNA-seq alone.</p></div><div class="field"><h3>Impact</h3><p>In the preprint, scMomentum built networks for about 100,000 cells in about a minute on a dual-core processor, where GENIE3 and GRNBOOST2 could not finish within a day. The work was presented as a poster at ICML 2020.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>single-cell RNA-seq</li><li>Python</li><li>gene regulatory network inference</li><li>benchmarking</li><li>Python packaging</li><li>Git</li><li>GitHub</li><li>simulation-based validation</li><li>single-cell library preparation</li><li>scikit-bio</li><li>scikit-learn</li><li>energy landscape modeling</li><li>Mantel test</li><li>Jupyter</li><li>pandas</li><li>NumPy</li><li>Seurat</li><li>10x Genomics</li><li>7-AAD staining</li><li>AnnData</li><li>CD34+ cell selection</li><li>Cell Ranger</li><li>Discrete Hopfield Network</li><li>Dyngen</li><li>eigenvalue centrality</li><li>fluorescence-activated cell sorting</li><li>GENIE3</li><li>GRNBOOST2</li><li>Jaccard index</li><li>least-squares optimization</li><li>Leiden clustering</li><li>Markdown</li><li>min-max scaling</li><li>Moore–Penrose pseudo-inverse</li><li>multidimensional scaling</li><li>negative-control design</li><li>network perturbation analysis</li><li>NetworkX</li><li>PIDC</li><li>pip</li><li>principal component analysis</li><li>RNA velocity</li><li>scVelo</li><li>setuptools</li><li>SingleR</li><li>UMAP</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>collaborative software development</li><li>scientific co-authorship</li><li>fair method comparison</li><li>open-source release</li><li>modular code design</li><li>seeing work through to release</li><li>transparent reporting of limitations</li></ul></div>
+  </div>
+</dialog><dialog id="case-19" aria-labelledby="case-19-title">
+  <div class="window-bar">
+    <button type="button" class="button button--secondary" data-close>Close</button>
+  </div>
+  <div class="window-body">
+    <h2 id="case-19-title" tabindex="-1" autofocus>GeDex retrieved 792,597 gene-disease associations, and 70% of its predictions were in none of the searched databases</h2>
+    <p class="formal-title">GeDex, gene-disease event extraction from the literature</p>
+    <dl class="facts">
+      <div><dt>Authorship</dt><dd>Co-first author, co-developer · 2019</dd></div>
+      <div><dt>Position</dt><dd>ML Scientist Apprenticeship, Centro de Ciencias Genómicas, Universidad Nacional Autónoma de México (UNAM)</dd></div>
+    </dl>
+    <ul class="links"><li><a class="button button--external" href="https://doi.org/10.1101/839704">Preprint on bioRxiv<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://bitbucket.org/rolayo/gedex_bitbucket.git">Archived code on Software Heritage<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a class="button button--external" href="https://hub.docker.com/r/laigen/gedex">Docker image<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+    <div class="fields"><div class="field"><h3>Problem</h3><p>Gene-disease associations are scattered across hundreds of thousands of abstracts, and curated databases hold only part of them.</p></div><div class="field"><h3>Solution</h3><p>I co-developed GeDex, a Python and scikit-learn system that turns a list of PubMed IDs into one consensus call for each gene-disease pair. I ran its 128-configuration model selection and built the manually curated corpus.</p></div><div class="field"><h3>Impact</h3><p>Across 100 training and testing folds, GeDex reached a mean f-score of 0.77, against 0.57 for a co-occurrence baseline. Applied to 433,475 articles on chronic pulmonary disease, it retrieved 792,597 associations, and 70% of its predictions were in none of the searched databases.</p></div></div>
+    <div class="skills"><p class="label">Technical skills</p><ul class="chips"><li>natural language processing</li><li>Python</li><li>scikit-learn</li><li>Docker</li><li>model selection</li><li>Docker Hub</li><li>Git</li><li>benchmarking</li><li>cross-validation</li><li>Monte Carlo cross-validation</li><li>DisGeNet</li><li>parallel computing</li><li>config-driven pipeline design</li><li>logistic regression</li><li>random forest</li><li>model serialization</li><li>AUROC</li><li>AUPRC</li><li>Bash</li><li>shell scripting</li><li>pandas</li><li>NumPy</li><li>BeFree</li><li>biomedical text mining</li><li>Bitbucket</li><li>class imbalance handling</li><li>confusion matrix</li><li>cowplot</li><li>CTD MEDIC vocabulary</li><li>decision tree</li><li>DNorm</li><li>dplyr</li><li>DTMiner</li><li>entity normalization</li><li>error analysis</li><li>F-score</li><li>feature engineering</li><li>feature scaling</li><li>gene identifier mapping</li><li>ggfortify</li><li>ggplot2</li><li>ggpubr</li><li>ggpval</li><li>ggridges</li><li>GNU Make</li><li>gridExtra</li><li>information extraction</li><li>Java</li><li>joblib</li><li>JSON</li><li>matplotlib</li><li>MeSH</li><li>min-max scaling</li><li>multinomial naive Bayes</li><li>named entity recognition</li><li>NCBI Gene</li><li>negative-control design</li><li>optparse</li><li>Perl</li><li>PhenGenI</li><li>precision-recall curves</li><li>precrec</li><li>PubMed</li><li>PubTator API</li><li>R</li><li>regular expressions</li><li>relation extraction</li><li>ReNet</li><li>robust scaling</li><li>ROC curves</li><li>SciPy</li><li>sed</li><li>sentence segmentation</li><li>Stanford CoreNLP</li><li>stringr</li><li>TSV</li><li>Ubuntu</li><li>VennDiagram</li><li>wget</li></ul></div>
+    <div class="skills"><p class="label">Soft skills</p><ul class="chips"><li>collaborative software development</li><li>writing for diverse audiences</li><li>evidence-based decision making</li><li>reproducible analysis</li><li>provenance tracking</li><li>data validation checks</li><li>parameterized pipelines</li><li>scientific co-authorship</li><li>open-source release</li><li>seeing work through to release</li><li>transparent reporting of limitations</li><li>fair method comparison</li><li>handling unreliable external services</li><li>runtime logging</li><li>self-critical review</li><li>systematic work</li></ul></div>
+  </div>
+</dialog>
+<footer class="site-footer">
+  <div class="footer-inner"><span>Larisa M. Soto, 2026</span><a class="button button--external" href="https://github.com/larisa-msoto">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="button button--external" href="https://www.linkedin.com/in/larisa-msoto/">LinkedIn<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+</footer>
+<script>
+// Side navigation: highlights the section in view and opens only its group.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a[href^="#"]'));
+  var items = links.map(function (a) {
+    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function (x) { return x.el; });
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.sidenav nav > ul > li'));
+  function update() {
+    var current = null;
+    items.forEach(function (x) {
+      if (x.el.getBoundingClientRect().top <= 120) current = x;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = items[items.length - 1];
+    }
+    links.forEach(function (a) {
+      a.classList.remove('active', 'active-parent');
+      a.removeAttribute('aria-current');
+    });
+    groups.forEach(function (li) { li.classList.toggle('open', !!current && li.contains(current.a)); });
+    if (!current) return;
+    current.a.classList.add('active');
+    current.a.setAttribute('aria-current', 'true');
+    var sub = current.a.closest('ul ul');
+    if (sub) sub.parentElement.querySelector('a').classList.add('active-parent');
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// Case studies: each button opens the matching window; a #case-N address does too.
+(function () {
+  function open(id) {
+    var d = document.getElementById(id);
+    if (d && d.showModal && !d.open) { d.showModal(); d.scrollTop = 0; }
+  }
+  document.querySelectorAll('[data-case]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.getAttribute('data-case')); });
+  });
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
+    });
+  });
+  if (/^#case-[0-9]+$/.test(location.hash)) open(location.hash.slice(1));
+})();
+
+// Carousel: previous and next buttons, and the count of cards in view.
+(function () {
+  var track = document.querySelector('.track');
+  var cards = track.children;
+  var buttons = document.querySelectorAll('[data-step]');
+  var status = document.querySelector('.carousel-status');
+  function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+  function refresh() {
+    if (!track.clientWidth) return;
+    var first = Math.round(track.scrollLeft / step());
+    var shown = Math.max(1, Math.round((track.clientWidth + step() - cards[0].offsetWidth) / step()));
+    var end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    if (end) first = cards.length - shown;
+    var last = Math.min(cards.length, first + shown);
+    var text = (shown > 1 ? (first + 1) + ' to ' + last : String(first + 1)) + ' of ' + cards.length;
+    if (status.textContent !== text) status.textContent = text;
+    buttons[0].disabled = track.scrollLeft <= 2;
+    buttons[1].disabled = end;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: Number(b.getAttribute('data-step')) * (track.clientWidth + step() - cards[0].offsetWidth), behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
+  track.addEventListener('scroll', function () { requestAnimationFrame(refresh); }, { passive: true });
+  window.addEventListener('resize', refresh);
+  refresh();
+})();
+</script>
+</body>
+</html>

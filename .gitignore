@@ -1,0 +1,5 @@
+# Only the published page is tracked.
+*
+!.gitignore
+!index.html
+!larisa-soto.jpg
